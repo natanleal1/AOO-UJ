@@ -43,8 +43,14 @@ A plataforma terá como finalidade centralizar o gerenciamento administrativo e 
 
 Os diagramas estão em Mermaid, dentro dos próprios arquivos `.md`, e são renderizados pelo GitHub e pelo VS Code.
 
-Para conferir a consistência entre os artefatos:
+## Site dos diagramas
+
+O [`index.html`](index.html) (com `style.css` e `script.js`) é um site simples que mostra os 16 diagramas. Ele lê os `.md` de cada diagrama, então o texto que a equipe escrever nas seções **Objetivo**, **Como ler o diagrama**, **Relação com o sistema** e **Decisões e justificativas** aparece no site automaticamente; enquanto a seção estiver como `A fazer...`, o site mostra "Descrição em elaboração pela equipe".
+
+O site precisa ser aberto por um servidor (não funciona abrindo o arquivo direto). Para ver localmente:
 
 ```powershell
-python scripts/verificar-consistencia.py
+python -m http.server 8000
 ```
+
+Depois abra http://localhost:8000. No GitHub, basta ativar o GitHub Pages apontando para a raiz da branch `main`.
