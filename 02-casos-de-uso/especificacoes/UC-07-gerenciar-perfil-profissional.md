@@ -1,10 +1,10 @@
-# UC-07 — Gerenciar perfil profissional
+# UC-07 - Gerenciar perfil profissional
 | Campo | Valor |
 |---|---|
 | ID | UC-07 |
 | Módulo | Psicólogos |
 | Ator principal | PSI (Psicólogo) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |

@@ -1,4 +1,4 @@
-# Catálogo de elementos — Plataforma para Psicólogos
+# Catálogo de elementos - Plataforma para Psicólogos
 
 Este catálogo é o contrato de nomes do projeto. Todo ator, caso de uso, classe, enumeração, serviço, repositório e tabela citado nos demais artefatos deve existir aqui e ser escrito de forma idêntica.
 Fonte da verdade do modelo de domínio: [`03-estrutura/classes-dominio.md`](../03-estrutura/classes-dominio.md) (cópia de `classes-dominios.mmd`, na raiz).
@@ -18,27 +18,27 @@ Fonte da verdade do modelo de domínio: [`03-estrutura/classes-dominio.md`](../0
 
 | ID | Nome | Módulo | Ator principal | Atores secundários | Prioridade |
 |---|---|---|---|---|---|
-| UC-01 | Autenticar usuário | Identidade e acesso | USR | — | Crítico |
-| UC-02 | Alterar senha | Identidade e acesso | USR | — | Normal |
-| UC-03 | Gerenciar usuários | Administração | ADM | — | Crítico |
-| UC-04 | Gerenciar perfis e permissões | Administração | ADM | — | Crítico |
-| UC-05 | Consultar auditoria | Administração | ADM | — | Normal |
-| UC-06 | Gerenciar psicólogos e áreas de atuação | Psicólogos | ADM | — | Normal |
-| UC-07 | Gerenciar perfil profissional | Psicólogos | PSI | — | Normal |
+| UC-01 | Autenticar usuário | Identidade e acesso | USR | - | Crítico |
+| UC-02 | Alterar senha | Identidade e acesso | USR | - | Normal |
+| UC-03 | Gerenciar usuários | Administração | ADM | - | Crítico |
+| UC-04 | Gerenciar perfis e permissões | Administração | ADM | - | Crítico |
+| UC-05 | Consultar auditoria | Administração | ADM | - | Normal |
+| UC-06 | Gerenciar psicólogos e áreas de atuação | Psicólogos | ADM | - | Normal |
+| UC-07 | Gerenciar perfil profissional | Psicólogos | PSI | - | Normal |
 | UC-08 | Gerenciar pacientes | Pacientes | ADM | ATD | Normal |
 | UC-09 | Vincular paciente a psicólogo | Pacientes | ADM | ATD | Normal |
-| UC-10 | Definir disponibilidade | Agenda | PSI | — | Normal |
+| UC-10 | Definir disponibilidade | Agenda | PSI | - | Normal |
 | UC-11 | Agendar consulta | Agenda | ATD | PSI, ADM | Crítico |
 | UC-12 | Confirmar agendamento | Agenda | PSI | ATD | Normal |
 | UC-13 | Cancelar agendamento | Agenda | PSI | ATD, PAC | Crítico |
 | UC-14 | Consultar agenda | Agenda | PSI | ATD, PAC | Normal |
-| UC-15 | Registrar atendimento | Atendimento | PSI | — | Crítico |
-| UC-16 | Consultar histórico de atendimentos | Atendimento | PSI | — | Normal |
-| UC-17 | Consultar informações próprias | Pacientes | PAC | — | Normal |
+| UC-15 | Registrar atendimento | Atendimento | PSI | - | Crítico |
+| UC-16 | Consultar histórico de atendimentos | Atendimento | PSI | - | Normal |
+| UC-17 | Consultar informações próprias | Pacientes | PAC | - | Normal |
 | UC-18 | Gerenciar lista de espera | Inovação | ATD | PAC | Normal |
-| UC-19 | Enviar notificação | Inovação | SEX | — | Crítico |
-| UC-20 | Registrar auditoria (interno) | Administração | — | — | Normal |
-| UC-21 | Verificar disponibilidade e conflitos (interno) | Agenda | — | — | Normal |
+| UC-19 | Enviar notificação | Inovação | SEX | - | Crítico |
+| UC-20 | Registrar auditoria (interno) | Administração | - | - | Normal |
+| UC-21 | Verificar disponibilidade e conflitos (interno) | Agenda | - | - | Normal |
 
 ### 2.1 Relações entre casos de uso
 
@@ -125,7 +125,7 @@ Cada mensagem dos diagramas de sequência e de comunicação deve ser (a) opera�
 
 | Elemento | Tipo | Operações | Observação |
 |---|---|---|---|
-| InterfaceWeb | apresentação | — | Telas acessadas no navegador; recebe ações dos atores e chama a API REST / serviços. |
+| InterfaceWeb | apresentação | - | Telas acessadas no navegador; recebe ações dos atores e chama a API REST / serviços. |
 | HashSenha | «interface» (pendência) | gerarHash(senha), verificar(senha, hash) | Não existe em `classes-dominio.md`; usada apenas nos diagramas de pacotes e componentes. Implementada por `infraestrutura.seguranca`. |
 
 ## 6. Tabelas
@@ -135,11 +135,11 @@ Cada mensagem dos diagramas de sequência e de comunicação deve ser (a) opera�
 | usuario | Usuario |
 | perfil | Perfil |
 | permissao | Permissao |
-| usuario_perfil | associação Usuario–Perfil |
-| perfil_permissao | associação Perfil–Permissao |
+| usuario_perfil | associação Usuario-Perfil |
+| perfil_permissao | associação Perfil-Permissao |
 | psicologo | Psicologo |
 | area_atuacao | AreaAtuacao |
-| psicologo_area_atuacao | associação Psicologo–AreaAtuacao |
+| psicologo_area_atuacao | associação Psicologo-AreaAtuacao |
 | paciente | Paciente |
 | vinculo | Vinculo |
 | disponibilidade | Disponibilidade |
@@ -163,8 +163,8 @@ Cada mensagem dos diagramas de sequência e de comunicação deve ser (a) opera�
 | Tabelas e colunas | snake_case sem acento, singular | lista_espera.periodo_preferido |
 | Diagramas | um único `nome.md` com o bloco ```` ```mermaid ```` editado diretamente + seções de texto | estados-agendamento.md |
 | Especificação de UC | `02-casos-de-uso/especificacoes/UC-XX-slug.md` | UC-11-agendar-consulta.md |
-| Texto pendente | exatamente `A fazer...` | — |
-| Sequência/comunicação | mensagens do ator para `InterfaceWeb` são interações de tela (texto livre); as demais são operações deste catálogo; retornos usam seta tracejada | — |
+| Texto pendente | exatamente `A fazer...` | - |
+| Sequência/comunicação | mensagens do ator para `InterfaceWeb` são interações de tela (texto livre); as demais são operações deste catálogo; retornos usam seta tracejada | - |
 
 ### Pastas
 

@@ -1,10 +1,10 @@
-# UC-06 — Gerenciar psicólogos e áreas de atuação
+# UC-06 - Gerenciar psicólogos e áreas de atuação
 | Campo | Valor |
 |---|---|
 | ID | UC-06 |
 | Módulo | Psicólogos |
 | Ator principal | ADM (Administrador) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |
@@ -24,7 +24,7 @@ A fazer...
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
-- [Estados — Usuario](../../03-estrutura/estados-usuario.md)
+- [Estados - Usuario](../../03-estrutura/estados-usuario.md)
 ## Classes envolvidas
 - `Psicologo`
 - `AreaAtuacao`

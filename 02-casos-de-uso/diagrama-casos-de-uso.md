@@ -1,5 +1,5 @@
 # Diagrama de casos de uso
-Notação: UML — Diagrama de casos de uso (convenção flowchart)
+Notação: UML - Diagrama de casos de uso (convenção flowchart)
 
 ## Diagrama
 ```mermaid

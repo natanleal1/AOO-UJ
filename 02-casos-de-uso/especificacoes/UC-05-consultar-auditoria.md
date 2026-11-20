@@ -1,10 +1,10 @@
-# UC-05 — Consultar auditoria
+# UC-05 - Consultar auditoria
 | Campo | Valor |
 |---|---|
 | ID | UC-05 |
 | Módulo | Administração |
 | Ator principal | ADM (Administrador) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |

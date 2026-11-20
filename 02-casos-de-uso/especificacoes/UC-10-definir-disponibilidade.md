@@ -1,10 +1,10 @@
-# UC-10 — Definir disponibilidade
+# UC-10 - Definir disponibilidade
 | Campo | Valor |
 |---|---|
 | ID | UC-10 |
 | Módulo | Agenda |
 | Ator principal | PSI (Psicólogo) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |
@@ -24,7 +24,7 @@ A fazer...
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
-- [Objetos — agendamento confirmado](../../03-estrutura/diagrama-objetos.md)
+- [Objetos - agendamento confirmado](../../03-estrutura/diagrama-objetos.md)
 ## Classes envolvidas
 - `Disponibilidade`
 - `Psicologo`

@@ -1,5 +1,5 @@
-# Diagrama de objetos — agendamento confirmado
-Notação: UML — Diagrama de objetos (convenção classDiagram)
+# Diagrama de objetos - agendamento confirmado
+Notação: UML - Diagrama de objetos (convenção classDiagram)
 
 ## Diagrama
 ```mermaid

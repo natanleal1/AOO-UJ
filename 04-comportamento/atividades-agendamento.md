@@ -1,5 +1,5 @@
-# Atividades — agendar consulta
-Notação: UML — Diagrama de atividades com raias (convenção flowchart)
+# Atividades - agendar consulta
+Notação: UML - Diagrama de atividades com raias (convenção flowchart)
 
 ## Diagrama
 ```mermaid

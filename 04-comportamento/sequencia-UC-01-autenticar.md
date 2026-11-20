@@ -1,5 +1,5 @@
-# Sequência — UC-01 Autenticar usuário
-Notação: UML — Diagrama de sequência
+# Sequência - UC-01 Autenticar usuário
+Notação: UML - Diagrama de sequência
 
 ## Diagrama
 ```mermaid

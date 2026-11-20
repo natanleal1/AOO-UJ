@@ -1,5 +1,5 @@
-# Máquina de estados — Agendamento
-Notação: UML — Diagrama de máquina de estados
+# Máquina de estados - Agendamento
+Notação: UML - Diagrama de máquina de estados
 
 ## Diagrama
 ```mermaid

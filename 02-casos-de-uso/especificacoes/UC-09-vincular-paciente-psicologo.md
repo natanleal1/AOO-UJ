@@ -1,4 +1,4 @@
-# UC-09 — Vincular paciente a psicólogo
+# UC-09 - Vincular paciente a psicólogo
 | Campo | Valor |
 |---|---|
 | ID | UC-09 |
@@ -24,7 +24,7 @@ A fazer...
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
-- [Objetos — agendamento confirmado](../../03-estrutura/diagrama-objetos.md)
+- [Objetos - agendamento confirmado](../../03-estrutura/diagrama-objetos.md)
 ## Classes envolvidas
 - `Vinculo`
 - `Psicologo`

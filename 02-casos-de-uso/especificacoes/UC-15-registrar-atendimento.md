@@ -1,10 +1,10 @@
-# UC-15 — Registrar atendimento
+# UC-15 - Registrar atendimento
 | Campo | Valor |
 |---|---|
 | ID | UC-15 |
 | Módulo | Atendimento |
 | Ator principal | PSI (Psicólogo) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Crítico |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |
@@ -24,7 +24,7 @@ A fazer...
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
-- [Estados — Agendamento](../../03-estrutura/estados-agendamento.md)
+- [Estados - Agendamento](../../03-estrutura/estados-agendamento.md)
 ## Classes envolvidas
 - `Atendimento`
 - `AnotacaoAtendimento`

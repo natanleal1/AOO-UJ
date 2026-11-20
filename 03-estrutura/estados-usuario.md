@@ -1,5 +1,5 @@
-# Máquina de estados — Usuario
-Notação: UML — Diagrama de máquina de estados
+# Máquina de estados - Usuario
+Notação: UML - Diagrama de máquina de estados
 
 ## Diagrama
 ```mermaid

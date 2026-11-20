@@ -1,10 +1,10 @@
-# UC-20 — Registrar auditoria (interno)
+# UC-20 - Registrar auditoria (interno)
 | Campo | Valor |
 |---|---|
 | ID | UC-20 |
 | Módulo | Administração |
-| Ator principal | — |
-| Atores secundários | — |
+| Ator principal | - |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |
@@ -28,8 +28,8 @@ A fazer...
 - [Sequência UC-04](../../04-comportamento/sequencia-UC-04-gerenciar-permissoes.md)
 - [Sequência UC-11](../../04-comportamento/sequencia-UC-11-agendar-consulta.md)
 - [Sequência UC-13](../../04-comportamento/sequencia-UC-13-cancelar-e-notificar.md)
-- [Comunicação — cancelamento](../../04-comportamento/comunicacao-cancelamento-lista-espera.md)
-- [Atividades — agendamento](../../04-comportamento/atividades-agendamento.md)
+- [Comunicação - cancelamento](../../04-comportamento/comunicacao-cancelamento-lista-espera.md)
+- [Atividades - agendamento](../../04-comportamento/atividades-agendamento.md)
 ## Classes envolvidas
 - `RegistroAuditoria`
 - `Usuario`

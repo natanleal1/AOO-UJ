@@ -1,10 +1,10 @@
-# UC-02 — Alterar senha
+# UC-02 - Alterar senha
 | Campo | Valor |
 |---|---|
 | ID | UC-02 |
 | Módulo | Identidade e acesso |
 | Ator principal | USR (Usuário) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |

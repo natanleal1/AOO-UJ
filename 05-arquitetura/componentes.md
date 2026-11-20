@@ -1,5 +1,5 @@
 # Diagrama de componentes
-Notação: UML — Diagrama de componentes (convenção flowchart)
+Notação: UML - Diagrama de componentes (convenção flowchart)
 
 ## Diagrama
 ```mermaid

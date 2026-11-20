@@ -1,4 +1,4 @@
-# UC-13 — Cancelar agendamento
+# UC-13 - Cancelar agendamento
 | Campo | Valor |
 |---|---|
 | ID | UC-13 |
@@ -26,9 +26,9 @@ A fazer...
 - [Casos de uso](../diagrama-casos-de-uso.md)
 - [Contexto](../../01-requisitos/diagrama-contexto.md)
 - [Sequência UC-13](../../04-comportamento/sequencia-UC-13-cancelar-e-notificar.md)
-- [Comunicação — cancelamento](../../04-comportamento/comunicacao-cancelamento-lista-espera.md)
-- [Atividades — agendamento](../../04-comportamento/atividades-agendamento.md)
-- [Estados — Agendamento](../../03-estrutura/estados-agendamento.md)
+- [Comunicação - cancelamento](../../04-comportamento/comunicacao-cancelamento-lista-espera.md)
+- [Atividades - agendamento](../../04-comportamento/atividades-agendamento.md)
+- [Estados - Agendamento](../../03-estrutura/estados-agendamento.md)
 ## Classes envolvidas
 - `Agendamento`
 - `ListaEspera`

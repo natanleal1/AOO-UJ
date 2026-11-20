@@ -7,11 +7,11 @@
 | Usuario | usuario | Entidade → tabela |
 | Perfil | perfil | Entidade → tabela |
 | Permissao | permissao | Entidade → tabela |
-| associação Usuario–Perfil (possui) | usuario_perfil | Associação N:N → tabela associativa |
-| associação Perfil–Permissao (concede) | perfil_permissao | Associação N:N → tabela associativa |
+| associação Usuario-Perfil (possui) | usuario_perfil | Associação N:N → tabela associativa |
+| associação Perfil-Permissao (concede) | perfil_permissao | Associação N:N → tabela associativa |
 | Psicologo | psicologo | Subclasse → tabela por subclasse (PK = FK para usuario) |
 | AreaAtuacao | area_atuacao | Entidade → tabela |
-| associação Psicologo–AreaAtuacao (atua em) | psicologo_area_atuacao | Associação N:N → tabela associativa |
+| associação Psicologo-AreaAtuacao (atua em) | psicologo_area_atuacao | Associação N:N → tabela associativa |
 | Paciente | paciente | Entidade → tabela |
 | Vinculo | vinculo | Classe de associação → tabela associativa com atributos |
 | Disponibilidade | disponibilidade | Parte de composição → tabela com FK CASCADE |
@@ -57,18 +57,18 @@
 | Permissao | recurso | permissao | recurso | VARCHAR(60) |
 | Permissao | acao | permissao | acao | VARCHAR(30) |
 | Permissao | descricao | permissao | descricao | VARCHAR(255) |
-| associação Usuario–Perfil (possui) | Usuario "0..*" -- "1..*" Perfil | usuario_perfil | usuario_id | CHAR(36) |
-| associação Usuario–Perfil (possui) | Usuario "0..*" -- "1..*" Perfil | usuario_perfil | perfil_id | INT |
-| associação Perfil–Permissao (concede) | Perfil "0..*" -- "0..*" Permissao | perfil_permissao | perfil_id | INT |
-| associação Perfil–Permissao (concede) | Perfil "0..*" -- "0..*" Permissao | perfil_permissao | permissao_id | INT |
+| associação Usuario-Perfil (possui) | Usuario "0..*" -- "1..*" Perfil | usuario_perfil | usuario_id | CHAR(36) |
+| associação Usuario-Perfil (possui) | Usuario "0..*" -- "1..*" Perfil | usuario_perfil | perfil_id | INT |
+| associação Perfil-Permissao (concede) | Perfil "0..*" -- "0..*" Permissao | perfil_permissao | perfil_id | INT |
+| associação Perfil-Permissao (concede) | Perfil "0..*" -- "0..*" Permissao | perfil_permissao | permissao_id | INT |
 | Psicologo | Usuario <\|-- Psicologo | psicologo | usuario_id | CHAR(36) |
 | Psicologo | registroProfissional | psicologo | registro_profissional | VARCHAR(30) |
 | Psicologo | apresentacao | psicologo | apresentacao | VARCHAR(2000) |
 | AreaAtuacao | id | area_atuacao | id | INT |
 | AreaAtuacao | nome | area_atuacao | nome | VARCHAR(80) |
 | AreaAtuacao | descricao | area_atuacao | descricao | VARCHAR(255) |
-| associação Psicologo–AreaAtuacao (atua em) | Psicologo "0..*" -- "1..*" AreaAtuacao | psicologo_area_atuacao | psicologo_id | CHAR(36) |
-| associação Psicologo–AreaAtuacao (atua em) | Psicologo "0..*" -- "1..*" AreaAtuacao | psicologo_area_atuacao | area_atuacao_id | INT |
+| associação Psicologo-AreaAtuacao (atua em) | Psicologo "0..*" -- "1..*" AreaAtuacao | psicologo_area_atuacao | psicologo_id | CHAR(36) |
+| associação Psicologo-AreaAtuacao (atua em) | Psicologo "0..*" -- "1..*" AreaAtuacao | psicologo_area_atuacao | area_atuacao_id | INT |
 | Paciente | id | paciente | id | CHAR(36) |
 | Paciente | nome | paciente | nome | VARCHAR(120) |
 | Paciente | email | paciente | email | VARCHAR(160) |

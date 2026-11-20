@@ -1,4 +1,4 @@
-# UC-08 — Gerenciar pacientes
+# UC-08 - Gerenciar pacientes
 | Campo | Valor |
 |---|---|
 | ID | UC-08 |

@@ -1,5 +1,5 @@
-# Sequência — UC-13 Cancelar agendamento e notificar lista de espera
-Notação: UML — Diagrama de sequência
+# Sequência - UC-13 Cancelar agendamento e notificar lista de espera
+Notação: UML - Diagrama de sequência
 
 ## Diagrama
 ```mermaid

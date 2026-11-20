@@ -1,5 +1,5 @@
 # Diagrama de implantação
-Notação: UML — Diagrama de implantação (convenção flowchart)
+Notação: UML - Diagrama de implantação (convenção flowchart)
 
 ## Diagrama
 ```mermaid

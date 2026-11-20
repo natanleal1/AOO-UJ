@@ -1,4 +1,4 @@
-# Plataforma para Psicólogos — Modelagem Orientada a Objetos (AV3)
+# Plataforma para Psicólogos - Modelagem Orientada a Objetos (AV3)
 
 > **Atividade acadêmica.** Este repositório contém a modelagem orientada a objetos de uma plataforma para psicólogos, desenvolvida como avaliação (AV3) da disciplina de Análise e Modelagem Orientada a Objetos. Todos os dados usados nos exemplos são fictícios.
 

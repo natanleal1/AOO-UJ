@@ -1,10 +1,10 @@
-# UC-16 — Consultar histórico de atendimentos
+# UC-16 - Consultar histórico de atendimentos
 | Campo | Valor |
 |---|---|
 | ID | UC-16 |
 | Módulo | Atendimento |
 | Ator principal | PSI (Psicólogo) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |

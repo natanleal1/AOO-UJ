@@ -1,4 +1,4 @@
--- Plataforma para Psicólogos — DDL MySQL 8 (8.0.16+ por causa dos CHECK)
+-- Plataforma para Psicólogos - DDL MySQL 8 (8.0.16+ por causa dos CHECK)
 -- Derivado de 03-estrutura/classes-dominio.md. Somente dados fictícios.
 -- Senhas: apenas senha_hash. Exclusão lógica por status (usuario, paciente; psicologo via usuario.status).
 
@@ -41,7 +41,7 @@ CREATE TABLE permissao (
   CONSTRAINT uk_permissao_codigo UNIQUE (codigo)
 ) ENGINE=InnoDB;
 
--- associação Usuario–Perfil (possui)
+-- associação Usuario-Perfil (possui)
 CREATE TABLE usuario_perfil (
   usuario_id CHAR(36) NOT NULL,
   perfil_id INT NOT NULL,
@@ -50,7 +50,7 @@ CREATE TABLE usuario_perfil (
   CONSTRAINT fk_usuario_perfil_perfil FOREIGN KEY (perfil_id) REFERENCES perfil (id) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB;
 
--- associação Perfil–Permissao (concede)
+-- associação Perfil-Permissao (concede)
 CREATE TABLE perfil_permissao (
   perfil_id INT NOT NULL,
   permissao_id INT NOT NULL,
@@ -78,7 +78,7 @@ CREATE TABLE area_atuacao (
   CONSTRAINT uk_area_atuacao_nome UNIQUE (nome)
 ) ENGINE=InnoDB;
 
--- associação Psicologo–AreaAtuacao (atua em)
+-- associação Psicologo-AreaAtuacao (atua em)
 CREATE TABLE psicologo_area_atuacao (
   psicologo_id CHAR(36) NOT NULL,
   area_atuacao_id INT NOT NULL,

@@ -1,5 +1,5 @@
-# Comunicação — cancelamento com lista de espera
-Notação: UML — Diagrama de comunicação (convenção flowchart)
+# Comunicação - cancelamento com lista de espera
+Notação: UML - Diagrama de comunicação (convenção flowchart)
 
 ## Diagrama
 ```mermaid

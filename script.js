@@ -6,15 +6,15 @@ const DIAGRAMAS = [
   { id: "contexto", grupo: "Requisitos", titulo: "Diagrama de contexto", arquivo: "01-requisitos/diagrama-contexto.md" },
   { id: "casos-de-uso", grupo: "Casos de uso", titulo: "Diagrama de casos de uso", arquivo: "02-casos-de-uso/diagrama-casos-de-uso.md" },
   { id: "classes", grupo: "Estrutura", titulo: "Classes de domínio", arquivo: "03-estrutura/classes-dominio.md" },
-  { id: "objetos", grupo: "Estrutura", titulo: "Objetos — agendamento confirmado", arquivo: "03-estrutura/diagrama-objetos.md" },
-  { id: "estados-agendamento", grupo: "Estrutura", titulo: "Estados — Agendamento", arquivo: "03-estrutura/estados-agendamento.md" },
-  { id: "estados-usuario", grupo: "Estrutura", titulo: "Estados — Usuario", arquivo: "03-estrutura/estados-usuario.md" },
-  { id: "sequencia-uc01", grupo: "Comportamento", titulo: "Sequência — UC-01 Autenticar", arquivo: "04-comportamento/sequencia-UC-01-autenticar.md" },
-  { id: "sequencia-uc04", grupo: "Comportamento", titulo: "Sequência — UC-04 Permissões", arquivo: "04-comportamento/sequencia-UC-04-gerenciar-permissoes.md" },
-  { id: "sequencia-uc11", grupo: "Comportamento", titulo: "Sequência — UC-11 Agendar", arquivo: "04-comportamento/sequencia-UC-11-agendar-consulta.md" },
-  { id: "sequencia-uc13", grupo: "Comportamento", titulo: "Sequência — UC-13 Cancelar", arquivo: "04-comportamento/sequencia-UC-13-cancelar-e-notificar.md" },
-  { id: "comunicacao", grupo: "Comportamento", titulo: "Comunicação — cancelamento", arquivo: "04-comportamento/comunicacao-cancelamento-lista-espera.md" },
-  { id: "atividades", grupo: "Comportamento", titulo: "Atividades — agendar consulta", arquivo: "04-comportamento/atividades-agendamento.md" },
+  { id: "objetos", grupo: "Estrutura", titulo: "Objetos - agendamento confirmado", arquivo: "03-estrutura/diagrama-objetos.md" },
+  { id: "estados-agendamento", grupo: "Estrutura", titulo: "Estados - Agendamento", arquivo: "03-estrutura/estados-agendamento.md" },
+  { id: "estados-usuario", grupo: "Estrutura", titulo: "Estados - Usuario", arquivo: "03-estrutura/estados-usuario.md" },
+  { id: "sequencia-uc01", grupo: "Comportamento", titulo: "Sequência - UC-01 Autenticar", arquivo: "04-comportamento/sequencia-UC-01-autenticar.md" },
+  { id: "sequencia-uc04", grupo: "Comportamento", titulo: "Sequência - UC-04 Permissões", arquivo: "04-comportamento/sequencia-UC-04-gerenciar-permissoes.md" },
+  { id: "sequencia-uc11", grupo: "Comportamento", titulo: "Sequência - UC-11 Agendar", arquivo: "04-comportamento/sequencia-UC-11-agendar-consulta.md" },
+  { id: "sequencia-uc13", grupo: "Comportamento", titulo: "Sequência - UC-13 Cancelar", arquivo: "04-comportamento/sequencia-UC-13-cancelar-e-notificar.md" },
+  { id: "comunicacao", grupo: "Comportamento", titulo: "Comunicação - cancelamento", arquivo: "04-comportamento/comunicacao-cancelamento-lista-espera.md" },
+  { id: "atividades", grupo: "Comportamento", titulo: "Atividades - agendar consulta", arquivo: "04-comportamento/atividades-agendamento.md" },
   { id: "pacotes", grupo: "Arquitetura", titulo: "Pacotes", arquivo: "05-arquitetura/pacotes.md" },
   { id: "componentes", grupo: "Arquitetura", titulo: "Componentes", arquivo: "05-arquitetura/componentes.md" },
   { id: "implantacao", grupo: "Arquitetura", titulo: "Implantação", arquivo: "05-arquitetura/implantacao.md" },
@@ -185,10 +185,10 @@ async function rotear() {
   nav.classList.remove("aberta");
   menuBtn.setAttribute("aria-expanded", "false");
   if (d) {
-    document.title = `${d.titulo} — Plataforma para Psicólogos`;
+    document.title = `${d.titulo} - Plataforma para Psicólogos`;
     await paginaDiagrama(d);
   } else {
-    document.title = "Plataforma para Psicólogos — Diagramas";
+    document.title = "Plataforma para Psicólogos - Diagramas";
     paginaInicial();
   }
   window.scrollTo(0, 0);

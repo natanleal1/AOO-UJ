@@ -1,4 +1,4 @@
-# UC-12 — Confirmar agendamento
+# UC-12 - Confirmar agendamento
 | Campo | Valor |
 |---|---|
 | ID | UC-12 |
@@ -24,9 +24,9 @@ A fazer...
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
-- [Atividades — agendamento](../../04-comportamento/atividades-agendamento.md)
-- [Estados — Agendamento](../../03-estrutura/estados-agendamento.md)
-- [Objetos — agendamento confirmado](../../03-estrutura/diagrama-objetos.md)
+- [Atividades - agendamento](../../04-comportamento/atividades-agendamento.md)
+- [Estados - Agendamento](../../03-estrutura/estados-agendamento.md)
+- [Objetos - agendamento confirmado](../../03-estrutura/diagrama-objetos.md)
 ## Classes envolvidas
 - `Agendamento`
 - `Notificacao`

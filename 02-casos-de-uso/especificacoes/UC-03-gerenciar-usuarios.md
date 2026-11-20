@@ -1,10 +1,10 @@
-# UC-03 — Gerenciar usuários
+# UC-03 - Gerenciar usuários
 | Campo | Valor |
 |---|---|
 | ID | UC-03 |
 | Módulo | Administração |
 | Ator principal | ADM (Administrador) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Crítico |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |
@@ -24,7 +24,7 @@ A fazer...
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
-- [Estados — Usuario](../../03-estrutura/estados-usuario.md)
+- [Estados - Usuario](../../03-estrutura/estados-usuario.md)
 ## Classes envolvidas
 - `Usuario`
 - `Perfil`

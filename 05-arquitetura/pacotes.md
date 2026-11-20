@@ -1,5 +1,5 @@
 # Diagrama de pacotes
-Notação: UML — Diagrama de pacotes (convenção flowchart)
+Notação: UML - Diagrama de pacotes (convenção flowchart)
 
 ## Diagrama
 ```mermaid
@@ -77,7 +77,7 @@ A fazer...
 A fazer...
 
 ## Relação com o sistema
-- Casos de uso relacionados: — (transversal)
+- Casos de uso relacionados: - (transversal)
 - Classes/componentes envolvidos: `apresentacao`, `aplicacao`, `dominio`, `infraestrutura`, `HashSenha`, `ServicoNotificacao`, `NotificacaoEmail`
 - Requisitos (RF/RNF/RN): A fazer...
 

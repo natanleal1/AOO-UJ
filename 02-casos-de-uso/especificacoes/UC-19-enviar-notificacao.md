@@ -1,10 +1,10 @@
-# UC-19 — Enviar notificação
+# UC-19 - Enviar notificação
 | Campo | Valor |
 |---|---|
 | ID | UC-19 |
 | Módulo | Inovação |
 | Ator principal | SEX (Serviço Externo (e-mail)) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Crítico |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |
@@ -26,7 +26,7 @@ A fazer...
 - [Casos de uso](../diagrama-casos-de-uso.md)
 - [Contexto](../../01-requisitos/diagrama-contexto.md)
 - [Sequência UC-13](../../04-comportamento/sequencia-UC-13-cancelar-e-notificar.md)
-- [Comunicação — cancelamento](../../04-comportamento/comunicacao-cancelamento-lista-espera.md)
+- [Comunicação - cancelamento](../../04-comportamento/comunicacao-cancelamento-lista-espera.md)
 ## Classes envolvidas
 - `Notificacao`
 - `ServicoNotificacao`

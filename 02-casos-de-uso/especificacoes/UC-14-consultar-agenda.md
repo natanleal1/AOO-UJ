@@ -1,4 +1,4 @@
-# UC-14 — Consultar agenda
+# UC-14 - Consultar agenda
 | Campo | Valor |
 |---|---|
 | ID | UC-14 |

@@ -1,10 +1,10 @@
-# UC-04 — Gerenciar perfis e permissões
+# UC-04 - Gerenciar perfis e permissões
 | Campo | Valor |
 |---|---|
 | ID | UC-04 |
 | Módulo | Administração |
 | Ator principal | ADM (Administrador) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Crítico |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |

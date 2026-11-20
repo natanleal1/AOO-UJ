@@ -1,5 +1,5 @@
-# Sequência — UC-11 Agendar consulta
-Notação: UML — Diagrama de sequência
+# Sequência - UC-11 Agendar consulta
+Notação: UML - Diagrama de sequência
 
 ## Diagrama
 ```mermaid

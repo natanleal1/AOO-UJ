@@ -1,4 +1,4 @@
-# UC-18 — Gerenciar lista de espera
+# UC-18 - Gerenciar lista de espera
 | Campo | Valor |
 |---|---|
 | ID | UC-18 |
@@ -25,7 +25,7 @@ A fazer...
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
 - [Sequência UC-11](../../04-comportamento/sequencia-UC-11-agendar-consulta.md)
-- [Atividades — agendamento](../../04-comportamento/atividades-agendamento.md)
+- [Atividades - agendamento](../../04-comportamento/atividades-agendamento.md)
 ## Classes envolvidas
 - `ListaEspera`
 - `Paciente`

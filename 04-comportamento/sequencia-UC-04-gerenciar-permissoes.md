@@ -1,5 +1,5 @@
-# Sequência — UC-04 Gerenciar perfis e permissões
-Notação: UML — Diagrama de sequência
+# Sequência - UC-04 Gerenciar perfis e permissões
+Notação: UML - Diagrama de sequência
 
 ## Diagrama
 ```mermaid

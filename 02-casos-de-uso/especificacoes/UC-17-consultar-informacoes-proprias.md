@@ -1,10 +1,10 @@
-# UC-17 — Consultar informações próprias
+# UC-17 - Consultar informações próprias
 | Campo | Valor |
 |---|---|
 | ID | UC-17 |
 | Módulo | Pacientes |
 | Ator principal | PAC (Paciente) |
-| Atores secundários | — |
+| Atores secundários | - |
 | Prioridade | Normal |
 | Responsável | A fazer... |
 | Requisitos rastreados (RF/RN) | A fazer... |

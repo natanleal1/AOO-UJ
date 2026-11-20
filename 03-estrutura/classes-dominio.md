@@ -1,5 +1,5 @@
 # Diagrama de classes de domínio
-Notação: UML — Diagrama de classes
+Notação: UML - Diagrama de classes
 
 ## Diagrama
 ```mermaid
