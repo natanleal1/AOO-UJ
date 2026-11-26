@@ -6,21 +6,30 @@
 | Ator principal | ADM (Administrador) |
 | Atores secundários | - |
 | Prioridade | Crítico |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Edson Damasio Santos |
+| Requisitos rastreados (RF/RN) | RF-02, RN-03 |
 
 ## Objetivo
-A fazer...
+Permitir ao administrador cadastrar, consultar, editar, ativar ou inativar contas de Usuario e associar perfis, registrando as alterações na auditoria.
 ## Pré-condições
-A fazer...
+- O administrador está autenticado (UC-01) com permissão para gerenciar usuários.
 ## Pós-condições
-A fazer...
+- Os dados ou estados do Usuario são atualizados no RepositorioUsuario e a ação é registrada em RegistroAuditoria (UC-20).
 ## Fluxo principal
-A fazer...
+1. O administrador acessa o módulo de gerenciamento de usuários.
+2. O sistema consulta os registros existentes via RepositorioUsuario e RepositorioPerfil e exibe a listagem.
+3. O administrador opta por cadastrar um novo usuário ou selecionar um existente para editar dados, perfil ou estado.
+4. O sistema (ServicoUsuarios) valida os dados informados e o vínculo com Perfil.
+5. O sistema atualiza o Usuario no RepositorioUsuario.
+6. O sistema (ServicoAuditoria) registra a operação em RegistroAuditoria (UC-20) e confirma a ação ao administrador.
+
 ## Fluxos alternativos
-A fazer...
+- FA-01 (Alteração de estado do usuário): O administrador ativa, bloqueia ou inativa uma conta existente, atualizando o ciclo de vida do Usuario e gerando registro de auditoria.
 ## Fluxos de exceção
-A fazer...
+- FE-01 (Dados inválidos ou duplicados): Se houver campos obrigatórios ausentes, formato inválido ou identificador já cadastrado, o sistema bloqueia o salvamento e indica os campos a corrigir.
+- FE-02 (Perfil inexistente ou inválido): Se o Perfil selecionado não estiver disponível via RepositorioPerfil, o sistema impede a operação e exibe mensagem de erro.
+- FE-03 (Falha no serviço ou auditoria): Se ocorrer falha em ServicoUsuarios, RepositorioUsuario ou ServicoAuditoria, o sistema informa o erro e não conclui a alteração sem consistência.
+
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
