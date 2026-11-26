@@ -109,7 +109,7 @@ A leitura do diagrama ocorre da esquerda para a direita, agrupando os casos de u
 - Requisitos (RF/RNF/RN): O diagrama reúne 21 casos de uso (UC-01 a UC-21) e seis atores (USR, ADM, PSI, ATD, PAC e SEX). Como o artefato apresenta apenas os nomes dos casos de uso, os atores e os relacionamentos sem detalhar regras internas ou métricas técnicas , os requisitos abaixo partem do que está explícito no diagrama e avançam para interpretações e propostas coerentes com o domínio modelado.
 
 
- Requisitos Funcionais (RF)
+ Requisitos Funcionais (RF):
 
 • RF-01 — Autenticação e alteração de senha: O sistema deve permitir que o USR realize autenticação (UC-01) e altere sua senha (UC-02). (Explícito no diagrama: UC-01 e UC-02 associados a USR.)
 
@@ -131,7 +131,7 @@ A leitura do diagrama ocorre da esquerda para a direita, agrupando os casos de u
 
 
 
-Requisitos Não Funcionais (RNF) 
+Requisitos Não Funcionais (RNF):
 
 • RNF-01 — Controle de acesso e segregação de funções: A plataforma deve restringir o acesso a cada caso de uso conforme o papel do ator (ADM, PSI, ATD, PAC), protegendo operações administrativas e dados clínicos. 
 
@@ -147,7 +147,8 @@ Requisitos Não Funcionais (RNF)
 
 
 
-3.3 Regras de Negócio (RN)
+Regras de Negócio (RN):
+
 
 • RN-01 — Herança do papel de usuário: Todo ADM, PSI, ATD e PAC especializa USR, herdando a relação com esse ator base no diagrama. (Explícito.)
 
