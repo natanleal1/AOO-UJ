@@ -12,7 +12,7 @@
 ## Objetivo
 Permitir que o usuário acesse a plataforma mediante credenciais válidas, gerando sessão autenticada e registrando o evento na trilha de auditoria.
 ## Pré-condições
-O usuário possui cadastro na plataforma e está na tela de login.
+- O usuário possui cadastro na plataforma e está na tela de login.
 ## Pós-condições
 - Em caso de sucesso, a sessão do usuário é iniciada conforme se perfil e o evento é registrdo em RegistroAuditoria (UC-20).
 
