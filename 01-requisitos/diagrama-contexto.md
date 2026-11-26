@@ -97,8 +97,10 @@ Os requisitos não funcionais estão relacionados à qualidade e às condições
 •	RNF04 – Confiabilidade: garantir que as operações de agendamento, confirmação e cancelamento sejam processadas corretamente.
 
 •	RNF05 – Disponibilidade: manter a plataforma acessível para que os usuários possam realizar suas atividades sempre que necessário.
- Regras de Negócio (RN).
- 
+
+
+
+ Regras de Negócio (RN):
 As regras de negócio definem condições e restrições que devem ser respeitadas durante a utilização da plataforma. Considerando os papéis dos atores e as informações apresentadas no diagrama, destacam-se:
 
 •	RN01 – Controle de permissões: cada usuário deve possuir permissões compatíveis com sua função dentro da plataforma.
