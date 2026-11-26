@@ -12,7 +12,7 @@
 ## Objetivo
 Permitir que um usuário autenticado substitua sua senha atual por uma nova senha válida.
 ## Pré-condições
-O usuário está autenticado na plataforma (UC-01) e acessa opção de alteração de senha.
+- O usuário está autenticado na plataforma (UC-01) e acessa opção de alteração de senha.
 ## Pós-condições
 - A senha do Usuario é atualizada no RepositorioUsuario e passa a valer para futuras autenticações.
 ## Fluxo principal
