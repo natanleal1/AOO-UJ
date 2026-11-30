@@ -64,9 +64,7 @@ aplicação através do protocolo SMTP
 - Requisitos (RF/RNF/RN): 
 
 Requisitos Funcionais (RF):
-Definem de forma clara o que o sistema deve ser capaz de fazer, estabelecendo
-as funcionalidades essenciais e os comportamentos esperados da plataforma para
-atender às necessidades dos usuários.
+
 - RF01 – Gerenciamento de usuários:
 Processado na plataforma-api
 no Servidor de Aplicação e persistido no schema.sql,
@@ -99,9 +97,6 @@ pelo núcleo da aplicação e persistido de forma imutável no banco de dados
 relacional.
 
 Requisitos Não Funcionais (RNF):
-Estabelecem as características de qualidade, desempenho, segurança,
-confiabilidade e restrições operacionais sob as quais a plataforma deve operar
-em seu ambiente tecnológico.
 - RNF01 – Segurança: Garantida
 pela separação dos nós e pelo tráfego cifrado via protocolo HTTPS entre o navegador e o Servidor
 de Aplicação.
@@ -119,10 +114,7 @@ E-mail externo).
 pela distribuição eficiente da carga e pelo uso de protocolos de rede
 padronizados (HTTPS, TCP 3306 e SMTP).
 
-Regras de Negócio (RN): Determinam as condições,
-restrições e lógicas específicas do domínio clínico e administrativo que devem
-ser rigorosamente respeitadas durante o funcionamento e processamento do
-sistema.
+Regras de Negócio (RN):
 - RN07 – Restrição de Acesso Direto
 aos Dados: O Navegador do usuário
 (Interface Web) nunca deve acessar diretamente o banco de dados (MySQL 8) ou o Servidor SMTP, comunicando-se
