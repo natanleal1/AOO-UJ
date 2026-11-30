@@ -235,16 +235,31 @@ ListaEspera ..> ServicoNotificacao : usa
 note for ServicoNotificacao "Ator externo: Servico externo (e-mail).\nPolimorfismo + inversao de dependencia (D do SOLID): o dominio depende da interface, nao do provedor."
 ```
 
-## Objetivo
-A fazer...
+## Objetivo 
+Representar a estrutura estática do domínio do sistema de agendamento de atendimentos psicológicos: quais são as principais classes, seus atributos e operações e como elas se relacionam. O diagrama serve de base para a modelagem do banco de dados, para a implementação das entidades e para o alinhamento do vocabulário entre a equipe de análise, desenvolvimento e o cliente.
 
 ## Como ler o diagrama
-A fazer...
+Cada retângulo é uma classe, dividido em três compartimentos: nome, atributos e operações. As linhas entre as classes são associações; os números nas extremidades indicam a multiplicidade (por exemplo, 1, 0..1 ou 0..*) e os rótulos indicam o papel ou o verbo da relação. Setas com ponta vazada indicam generalização (herança) e linhas tracejadas indicam dependência.
+Sugestão de leitura: comece por Agendamento, que ocupa a região central do diagrama. Ele conecta Paciente, Psicologo, Vinculo e Disponibilidade e, a partir dele, é possível seguir para Atendimento, AnotacaoAtendimento, ListaEspera e Notificacao. Depois, leia o bloco de acesso (Usuario, Perfil e Permissao) e, por fim, as classes de serviço e de apoio (ServicoNotificacao, NotificacaoEmail e RegistroAuditoria).
+
 
 ## Relação com o sistema
+•	Casos de uso relacionados: UC-01 a UC-21 (todos os casos de uso do sistema).
+•	Classes/componentes envolvidos: Usuario, Perfil, Permissao, Psicologo, AreaAtuacao, Paciente, Vinculo, Disponibilidade, Agendamento, Atendimento, AnotacaoAtendimento, RegistroAuditoria, ListaEspera, Notificacao, ServicoNotificacao, NotificacaoEmail.
+•	Requisitos funcionais: cadastro e autenticação de usuários; gestão de perfis e permissões; cadastro de psicólogos, pacientes e vínculos; gestão de disponibilidade; agendamento, confirmação e cancelamento; registro de atendimento e anotações; lista de espera; notificações por e-mail.
+•	Requisitos não funcionais: segurança (senha armazenada apenas como hash, controle de acesso por perfil), rastreabilidade (auditoria das ações relevantes) e sigilo das anotações clínicas.
+•	Regras de negócio: só é possível agendar quando existe vínculo ativo entre paciente e psicólogo e o horário está dentro da disponibilidade, sem conflito com outro agendamento.
+
 - Casos de uso relacionados: UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07, UC-08, UC-09, UC-10, UC-11, UC-12, UC-13, UC-14, UC-15, UC-16, UC-17, UC-18, UC-19, UC-20, UC-21
 - Classes/componentes envolvidos: `Usuario`, `Perfil`, `Permissao`, `Psicologo`, `AreaAtuacao`, `Paciente`, `Vinculo`, `Disponibilidade`, `Agendamento`, `Atendimento`, `AnotacaoAtendimento`, `RegistroAuditoria`, `ListaEspera`, `Notificacao`, `ServicoNotificacao`, `NotificacaoEmail`
 - Requisitos (RF/RNF/RN): A fazer...
 
 ## Decisões e justificativas
-A fazer...
+•	Perfil e Permissao separados de Usuario: o controle de acesso é feito por perfis que concedem permissões (recurso e ação), o que evita regras de acesso fixas no código e facilita criar novos perfis.
+•	Vinculo como classe própria: a relação entre paciente e psicólogo tem data de início, data de fim e status, então não cabe como simples associação. Ela é pré-condição para agendar.
+•	Disponibilidade separada de Agendamento: a agenda do psicólogo é definida por janelas recorrentes (dia da semana, hora de início e fim, vigência), e os agendamentos ocupam essas janelas.
+•	AnotacaoAtendimento separada de Atendimento: as anotações clínicas são sensíveis e têm regras de acesso mais restritas que os dados administrativos do atendimento.
+•	RegistroAuditoria como classe independente: permite registrar quem fez o quê e quando sem poluir as classes de negócio.
+•	Notificacao com especialização NotificacaoEmail e ServicoNotificacao: o canal de envio fica isolado, permitindo incluir outros canais no futuro sem alterar as regras de negócio.
+•	Status modelados como enumerações (StatusAgendamento, StatusUsuario, entre outros), o que deixa explícitos os estados válidos e conecta o diagrama de classes às máquinas de estados.
+
