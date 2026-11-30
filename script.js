@@ -59,6 +59,9 @@ const PASTAS = {
 };
 
 const PAGINAS = [...DIAGRAMAS, ...DOCUMENTOS];
+
+// Relatório do que cada membro fez (fica no fim do menu lateral).
+const EQUIPE = { id: "equipe", titulo: "Relatório da equipe", arquivos: ["docs/relatorio-equipe.md"], equipe: true };
 const VIDEO = "midia/Psicodata-UNIJORGE-pitch.mp4";
 
 // Seções de texto exibidas abaixo do diagrama (títulos iguais aos dos .md)
@@ -103,6 +106,7 @@ function montarNav(atual) {
       html += `<a href="#${d.id}" ${marcar(d.id)}>${esc(d.titulo)}</a>`;
     }
   }
+  html += `<h2>Equipe</h2><a href="#${EQUIPE.id}" ${marcar(EQUIPE.id)}>${esc(EQUIPE.titulo)}</a>`;
   nav.innerHTML = html;
 }
 
@@ -363,7 +367,39 @@ async function paginaDocumento(d) {
     <section class="cartao doc" data-arquivo="${esc(d.arquivos[0])}">${markdown(titulo ? md.replace(/^# .+$/m, "") : md)}</section>
     ${fonte(d.arquivos[0])}`;
   conteudo.querySelectorAll("[data-arquivo]").forEach((el) => ajustarLinks(el, el.dataset.arquivo));
+  if (d.equipe) decorarEquipe();
   await renderizarMermaid(conteudo);
+}
+
+// No relatório da equipe, cada membro vira um cartão com a foto do perfil do GitHub
+// e os links do GitHub abrem em nova aba.
+function decorarEquipe() {
+  const doc = conteudo.querySelector(".doc");
+  doc.querySelectorAll('a[href^="https://github.com/"]').forEach((a) => {
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+  doc.querySelectorAll("h2").forEach((h2) => {
+    const cartao = document.createElement("section");
+    cartao.className = "membro";
+    h2.before(cartao);
+    let el = h2.nextElementSibling;
+    cartao.append(h2);
+    while (el && el.tagName !== "H2") {
+      const prox = el.nextElementSibling;
+      cartao.append(el);
+      el = prox;
+    }
+    const perfil = cartao.querySelector('a[href^="https://github.com/"]');
+    if (!perfil) return;
+    const usuario = new URL(perfil.href).pathname.split("/")[1];
+    const topo = document.createElement("div");
+    topo.className = "membro-topo";
+    topo.innerHTML = `<img src="https://github.com/${encodeURIComponent(usuario)}.png?size=96" alt="" width="48" height="48" loading="lazy">`;
+    topo.append(h2);
+    cartao.prepend(topo);
+    perfil.closest("p")?.classList.add("membro-github");
+  });
 }
 
 function prepararZoom(svg) {
@@ -392,7 +428,7 @@ function prepararZoom(svg) {
 
 async function rotear() {
   const id = location.hash.slice(1);
-  const d = PAGINAS.find((x) => x.id === id);
+  const d = [...PAGINAS, EQUIPE].find((x) => x.id === id);
   const uc = PAGINAS_UC.find((x) => x.id === id);
   montarNav(d ? d.id : uc ? "especificacoes" : id === "pitch" ? "pitch" : null);
   nav.classList.remove("aberta");
