@@ -105,4 +105,9 @@ Regras de Negócio (RN):
 
 
 ## Decisões e justificativas
-A fazer...
+- Arquitetura: Em Camadas, organizada em camadas e subsistemas independentes, para destacar e organizar o sistema em níveis horizontais, cada um com uma responsabilidade específica. Ao determina a separação de responsabilidade a interface gráfica garante que o usuário nunca acesse diretamente as regras de negócio nem o banco de dados, o que permite alterar a tela sem afetar o restante da plataforma, de modo que a implementação possa mudar sem alterar os serviços, facilitando futuras manutenções ou substituições tecnológicas.
+
+- Baixo Acoplamento: A utilização de interfaces explícitas, provides e uses assegura que as camadas dependa apenas de contratos de serviços ao manter dependências mínimas e direcionadas, onde cada componente conhece apenas aquilo de que necessita utilizar, isolando as regras, facilitando futuras manutenções ou substituições tecnológicas.
+
+- Segurança:  O controle de acesso baseado em papéis, em RBAC, tem a intenção de garantir que cada perfil acesse somente as informações e funções autorizadas para ele. A auditoria das operações administrativas tem a intenção de garantir a rastreabilidade de quem executou cada operação. Completam essa decisão o hash de senha, que protege as credenciais dos usuários e impede que o Administrador visualize senhas em texto puro, e a autenticação, que confirma a identidade de quem acessa a plataforma. Além disso, o hash em um componente próprio traz uma vantagem de manutenção. Se a forma de proteger as senhas precisar mudar, a alteração fica restrita ao componente Segurança, sem afetar os serviços da Aplicação nem o restante da plataforma. Isso reforça o baixo acoplamento e atende à característica de proteção de dados.
+
