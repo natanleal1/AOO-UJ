@@ -51,3 +51,7 @@ O [`index.html`](index.html) (com `style.css` e `script.js`) é um site simples 
 O site é estático (só HTML, CSS e JavaScript) e não precisa de instalação. Para publicar, ative o **GitHub Pages** em *Settings → Pages*, com a branch `main` e a pasta `/ (root)`.
 
 Para ver no próprio computador, abra a pasta no VS Code e use a extensão **Live Server** (*Open with Live Server*). Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia a leitura dos `.md` fora de um servidor.
+
+## Licença
+
+Este trabalho está licenciado sob a [Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Pode ser copiado e adaptado para fins de estudo e outros usos **não comerciais**, desde que os autores sejam citados e as adaptações sejam distribuídas sob a mesma licença. Veja o arquivo [LICENSE](LICENSE).

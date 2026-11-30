@@ -119,7 +119,7 @@ const TEXTOS = {
     ucResumo: (t, c, p, e) => `${t} use cases · ${c} complete · ${p} partial · ${e} in progress · see also the`,
     ucDiagrama: "use case diagram",
     especificacoes: "Specifications", outrasUC: "Other specifications",
-    avisoIdioma: "The content of this page was written by the team in Portuguese.",
+    avisoIdioma: "The content of this page was written by the team in Portuguese. To read it in English, use your browser's translation (right-click → Translate to English).",
     tituloSite: "Psicodata - Platform for Psychologists",
   },
 };
@@ -184,6 +184,15 @@ function trocarIdioma() {
 
 function avisoConteudo() {
   return idioma === "en" ? `<p class="aviso-idioma" lang="en">${t("avisoIdioma")}</p>` : "";
+}
+
+// Marca o que veio dos .md como português, para o tradutor do navegador (Chrome, Edge...)
+// traduzir esse texto, e protege da tradução o que não deve mudar: diagramas, código e caminhos.
+function marcarConteudo() {
+  conteudo.querySelectorAll(".doc, .md-pt, .ficha dd, .grade-uc strong, .grade-uc small, .uc-meta")
+    .forEach((el) => el.setAttribute("lang", "pt-BR"));
+  conteudo.querySelectorAll(".diagrama, pre, code, .notacao a")
+    .forEach((el) => el.setAttribute("translate", "no"));
 }
 
 // ---------- Páginas ----------
@@ -256,7 +265,7 @@ function paginaPitch() {
 function paginaInicial() {
   let html = `
     <section class="intro">
-      <h1 class="titulo-marca">Psico<span>data</span></h1>
+      <h1 class="titulo-marca" translate="no">Psico<span>data</span></h1>
       <p class="slogan">${t("slogan")}</p>
       <p class="notacao">${t("resumo")(DIAGRAMAS.length, DOCUMENTOS.length)}</p>
       <div class="cartao">
@@ -331,7 +340,7 @@ async function paginaDiagrama(d) {
   const codigo = (md.match(/```mermaid\n([\s\S]*?)\n```/) || [, ""])[1];
   const secoes = separarSecoes(md);
 
-  let html = `<h1>${esc(titulo)}</h1><p class="notacao">${esc(notacao)}</p>${avisoConteudo()}
+  let html = `<h1>${esc(titulo)}</h1><p class="notacao md-pt">${esc(notacao)}</p>${avisoConteudo()}
     <section class="cartao">
       <div class="diagrama-barra">
         <h2>${termo("Diagrama")}</h2>
@@ -355,6 +364,7 @@ async function paginaDiagrama(d) {
   html += fonte(d.arquivo);
   conteudo.innerHTML = html;
   conteudo.querySelectorAll(".doc").forEach((el) => ajustarLinks(el, d.arquivo));
+  marcarConteudo();
 
   const alvo = document.getElementById("diagrama");
   try {
@@ -438,6 +448,7 @@ async function paginaIndiceUC(d) {
     </a>`;
   }
   conteudo.innerHTML = html + "</div>";
+  marcarConteudo();
 }
 
 async function paginaUC(p) {
@@ -456,7 +467,7 @@ async function paginaUC(p) {
   const prox = PAGINAS_UC[i + 1];
 
   let html = `<p class="migalha"><a href="#especificacoes">${t("especificacoes")}</a> / ${esc(u.codigo)}</p>
-    <h1>${esc(u.titulo)}</h1><p class="notacao">${selo(u.situacao)}</p>${avisoConteudo()}
+    <h1 class="md-pt">${esc(u.titulo)}</h1><p class="notacao">${selo(u.situacao)}</p>${avisoConteudo()}
     <section class="cartao"><dl class="ficha">`;
   for (const [campo, valor] of Object.entries(u.campos)) {
     const v = valor === PENDENTE ? `<em class="texto-pendente">${t("emElaboracao")}</em>` : esc(valor);
@@ -473,6 +484,7 @@ async function paginaUC(p) {
     ${fonte(p.arquivo)}`;
   conteudo.innerHTML = html;
   conteudo.querySelectorAll(".doc").forEach((el) => ajustarLinks(el, p.arquivo));
+  marcarConteudo();
 }
 
 async function paginaDocumento(d) {
@@ -494,6 +506,7 @@ async function paginaDocumento(d) {
   conteudo.querySelectorAll("[data-arquivo]").forEach((el) => ajustarLinks(el, el.dataset.arquivo));
   if (d.equipe) decorarEquipe();
   await renderizarMermaid(conteudo);
+  marcarConteudo();
 }
 
 // No relatório da equipe, cada membro vira um cartão com a foto do perfil do GitHub
