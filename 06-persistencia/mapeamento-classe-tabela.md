@@ -133,4 +133,12 @@
 
 ## Decisões e justificativas
 
-A fazer...
+- Tratamento de Associações Muitos-para-Muitos (N:N): As associações complexas entre Usuario-Perfil, Perfil-Permissao e Psicologo-AreaAtuacao foram mapeadas por meio de tabelas associativas físicas de usuario_perfil, perfil_permissao e psicologo_area_atuacao. Essa decisão assegura a normalização adequada do banco de dados relacional e permite mapear coleções bidirecionais de forma limpa.
+
+- Classes de Associação com Atributos: O relacionamento entre Psicologo e Paciente carrega informações vitais sobre o histórico e vigência da relação clínica em dataInicio, dataFim, status. Por essa razão, foi modelada como uma tabela de associação independente, permitindo rastrear o ciclo de vida do atendimento terapêutico com atributos próprios.
+
+- Composições e Ciclo de Vida Dependentes: Entidades fortemente dependentes, como Disponibilidade, Atendimento e AnotacaoAtendimento, foram mapeadas com restrições de exclusão em cascata, em ON DELETE CASCADE, ou chaves únicas restritas (UNIQUE). Isso reflete fielmente o conceito de composição orientado a objetos, garantindo que registros dependentes não fiquem órfãos no banco.
+
+- Persistência de Enumerações via VARCHAR e CHECK: Os tipos enumerados do domínio como StatusUsuario, StatusAgendamento, DiaSemana, etc. Assim, foram traduzidos para colunas VARCHAR validadas por restrições CHECK no SGBD. Essa escolha garante performance nas consultas relacionais, legibilidade direta dos dados salvos e rigidez contra estados inválidos.
+
+- Padronização de Identificadores e Colunas: Adotou-se o tipo CHAR(36) para chaves primárias baseadas em identificadores universais nas entidades principais de Usuario, Paciente, Agendamento, etc. Prevenindo assim, colisões em ambientes distribuídos. Além disso, aplicou-se rigorosamente a convenção de nomenclatura em snake_case para tabelas e colunas, preservando o padrão corporativo de bancos relacionais.
