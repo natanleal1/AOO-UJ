@@ -61,7 +61,7 @@ aplicação através do protocolo SMTP
 ## Relação com o sistema
 - Casos de uso relacionados: UC-19
 - Classes/componentes envolvidos: `Navegador do usuário`, `Servidor de aplicação`, `MySQL 8`, `Servidor SMTP`
-- Requisitos (RF/RNF/RN): A fazer...
+- Requisitos (RF/RNF/RN): 
 
 Requisitos Funcionais (RF):
 Definem de forma clara o que o sistema deve ser capaz de fazer, estabelecendo
