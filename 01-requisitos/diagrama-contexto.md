@@ -9,7 +9,7 @@ flowchart LR
   PSI[["«ator» Psicólogo"]]
   PAC[["«ator» Paciente"]]
   SEX[["«ator» Serviço Externo (e-mail)"]]
-  SIS(("Plataforma para Psicólogos"))
+  SIS(("Psicodata"))
 
   ADM -- "usuários, perfis, permissões, cadastros" --> SIS
   SIS -- "painel, listagens, registros de auditoria" --> ADM
@@ -30,7 +30,7 @@ flowchart LR
 ```
 
 ## Objetivo
-O diagrama de contexto tem como objetivo apresentar uma visão geral da Plataforma para Psicólogos, demonstrando como o sistema se relaciona com os diferentes usuários e serviços externos que participam do seu funcionamento.
+O diagrama de contexto tem como objetivo apresentar uma visão geral da Psicodata, a plataforma para psicólogos, demonstrando como o sistema se relaciona com os diferentes usuários e serviços externos que participam do seu funcionamento.
 A plataforma busca centralizar e facilitar atividades relacionadas à gestão de pacientes, agendamentos, disponibilidade dos profissionais, confirmações e cancelamentos de consultas. Além disso, permite que cada usuário tenha acesso ás funcionalidades correspondentes ao seu papel no sistema, como administrador, atendente, psicólogo ou paciente.
 Dessa forma, o diagrama ajuda a compreender os limites do sistema, suas principais responsabilidades e a troca de informações entre a plataforma e os elementos externos.
 

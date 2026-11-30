@@ -1,6 +1,6 @@
-# Plataforma para Psicólogos - Modelagem Orientada a Objetos (AV3)
+# Psicodata - Plataforma para Psicólogos (AV3)
 
-> **Atividade acadêmica.** Este repositório contém a modelagem orientada a objetos de uma plataforma para psicólogos, desenvolvida como avaliação (AV3) da disciplina de Análise e Modelagem Orientada a Objetos. Todos os dados usados nos exemplos são fictícios.
+> **Atividade acadêmica.** Este repositório contém a modelagem orientada a objetos da **Psicodata**, uma plataforma para psicólogos, desenvolvida como avaliação (AV3) da disciplina de Análise e Modelagem Orientada a Objetos. Todos os dados usados nos exemplos são fictícios.
 
 ## Equipe
 
@@ -40,12 +40,13 @@ A plataforma terá como finalidade centralizar o gerenciamento administrativo e 
 | [06-persistencia](06-persistencia/) | DER, modelo relacional, mapeamento, dicionário de dados e DDL MySQL 8 |
 | [08-rastreabilidade](08-rastreabilidade/matriz-rastreabilidade.md) | Matriz de rastreabilidade |
 | [scripts](scripts/) | Verificação de consistência entre os artefatos |
+| [midia](midia/) | Vídeo do pitch e ícone da Psicodata |
 
 Os diagramas estão em Mermaid, dentro dos próprios arquivos `.md`, e são renderizados pelo GitHub e pelo VS Code.
 
-## Site dos diagramas
+## Site da Psicodata
 
-O [`index.html`](index.html) (com `style.css` e `script.js`) é um site simples que mostra os 16 diagramas. Ele lê os `.md` de cada diagrama, então o texto que a equipe escrever nas seções **Objetivo**, **Como ler o diagrama**, **Relação com o sistema** e **Decisões e justificativas** aparece no site automaticamente; enquanto a seção estiver como `A fazer...`, o site mostra "Descrição em elaboração pela equipe".
+O [`index.html`](index.html) (com `style.css` e `script.js`) é um site simples com o **pitch em vídeo** ([`midia/Psicodata-UNIJORGE-pitch.mp4`](midia/Psicodata-UNIJORGE-pitch.mp4)), os 16 diagramas e os documentos de apoio (catálogo, especificações UC-01 a UC-21, modelo relacional, mapeamento classe ↔ tabela, dicionário de dados, DDL e matriz de rastreabilidade). Ele lê os `.md` direto do repositório, então o texto que a equipe escrever nas seções **Objetivo**, **Como ler o diagrama**, **Relação com o sistema** e **Decisões e justificativas** (e em qualquer outra seção `##` a mais) aparece no site automaticamente; enquanto a seção estiver como `A fazer...`, o site mostra "Descrição em elaboração pela equipe".
 
 O site é estático (só HTML, CSS e JavaScript) e não precisa de instalação. Para publicar, ative o **GitHub Pages** em *Settings → Pages*, com a branch `main` e a pasta `/ (root)`.
 

@@ -1,4 +1,4 @@
-# Catálogo de elementos - Plataforma para Psicólogos
+# Catálogo de elementos - Psicodata
 
 Este catálogo é o contrato de nomes do projeto. Todo ator, caso de uso, classe, enumeração, serviço, repositório e tabela citado nos demais artefatos deve existir aqui e ser escrito de forma idêntica.
 Fonte da verdade do modelo de domínio: [`03-estrutura/classes-dominio.md`](../03-estrutura/classes-dominio.md) (cópia de `classes-dominios.mmd`, na raiz).

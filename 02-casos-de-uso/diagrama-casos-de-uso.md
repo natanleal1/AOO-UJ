@@ -16,7 +16,7 @@ flowchart LR
   ATD -->|generalização| USR
   PAC -->|generalização| USR
 
-  subgraph SIS["Plataforma para Psicólogos"]
+  subgraph SIS["Psicodata"]
     direction TB
     UC01(["UC-01 Autenticar usuário"])
     UC02(["UC-02 Alterar senha"])
@@ -87,10 +87,10 @@ flowchart LR
 ```
 
 ## Objetivo
-O diagrama de casos de uso tem como finalidade representar as interações funcionais entre os atores e a Plataforma para Psicólogos, delimitando o escopo do sistema e evidenciando o que ele deve realizar do ponto de vista operacional. Na disciplina de Análise e Projeto Orientado a Objetos, essa visão inicial ajuda a organizar as responsabilidades antes do detalhamento de classes, fluxos e telas. Além de mapear os 21 casos de uso (UC-01 a UC-21), o diagrama destaca pontos sensíveis por meio de marcações visuais (critico e interno), permitindo enxergar onde falhas de acesso, agendamento ou registro impactam mais o funcionamento da plataforma.
+O diagrama de casos de uso tem como finalidade representar as interações funcionais entre os atores e a Psicodata (plataforma para psicólogos), delimitando o escopo do sistema e evidenciando o que ele deve realizar do ponto de vista operacional. Na disciplina de Análise e Projeto Orientado a Objetos, essa visão inicial ajuda a organizar as responsabilidades antes do detalhamento de classes, fluxos e telas. Além de mapear os 21 casos de uso (UC-01 a UC-21), o diagrama destaca pontos sensíveis por meio de marcações visuais (critico e interno), permitindo enxergar onde falhas de acesso, agendamento ou registro impactam mais o funcionamento da plataforma.
 
 ## Como ler o diagrama
-A leitura do diagrama ocorre da esquerda para a direita, agrupando os casos de uso dentro do subsistema Plataforma para Psicólogos e conectando-os aos atores externos:
+A leitura do diagrama ocorre da esquerda para a direita, agrupando os casos de uso dentro do subsistema Psicodata e conectando-os aos atores externos:
 
 • Atores e generalização: Usuário (USR) atua como ator base, do qual herdam Administrador (ADM), Psicólogo (PSI), Atendente (ATD) e Paciente (PAC) por meio de setas de generalização. Isso indica que esses quatro papéis compartilham o papel geral de usuário, mantendo cada um suas próprias associações funcionais. Já Serviço Externo (e-mail) (SEX) representa um ator externo integrado ao sistema para envio de notificações. 
 
