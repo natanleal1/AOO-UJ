@@ -127,7 +127,7 @@ serviços externos. Depende principalmente do domínio e
 ## Relação com o sistema
 - Casos de uso relacionados: - (transversal)
 - Classes/componentes envolvidos: `apresentacao`, `aplicacao`, `dominio`, `infraestrutura`, `HashSenha`, `ServicoNotificacao`, `NotificacaoEmail`
-- Requisitos (RF/RNF/RN): A fazer...
+- Requisitos (RF/RNF/RN): 
 
 Requisitos Funcionais (RF):
 Definem de forma clara o que o sistema deve ser capaz de fazer, estabelecendo
