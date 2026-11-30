@@ -10,17 +10,41 @@
 | Requisitos rastreados (RF/RN) | A fazer... |
 
 ## Objetivo
-A fazer...
+Permitir que o atendente agende uma consulta entre um paciente e um psicólogo, respeitando o vínculo existente e a disponibilidade do profissional, e encaminhando o paciente para a lista de espera quando não houver horário livre.
 ## Pré-condições
-A fazer...
+•	Atendente autenticado no sistema.
+•	Paciente cadastrado.
+•	Vínculo ativo entre o paciente e o psicólogo.
+•	Psicólogo com disponibilidade cadastrada.
+
 ## Pós-condições
-A fazer...
+•	Agendamento criado com status “Pendente de confirmação”.
+•	Horário bloqueado na agenda do psicólogo.
+•	Operação registrada na auditoria.
+•	Em caso de falta de horário, paciente incluído na lista de espera.
+
 ## Fluxo principal
-A fazer...
+1.	O atendente acessa o módulo Agenda e seleciona “Agendar consulta”.
+2.	O atendente busca e seleciona o paciente.
+3.	O sistema verifica o vínculo ativo entre paciente e psicólogo.
+4.	O atendente seleciona o psicólogo (ou o psicólogo vinculado é sugerido).
+5.	O sistema exibe as disponibilidades livres do psicólogo.
+6.	O atendente escolhe data e horário.
+7.	O sistema valida que não há conflito de horário.
+8.	O atendente confirma os dados do agendamento.
+9.	O sistema grava o agendamento com status “Pendente de confirmação”.
+10.	O sistema registra a operação na auditoria e exibe mensagem de sucesso.
+
 ## Fluxos alternativos
-A fazer...
+•	A1 – Sem horário disponível: no passo 5, o sistema oferece incluir o paciente na lista de espera; o atendente confirma e o caso termina.
+•	A2 – Alterar psicólogo: no passo 4, o atendente escolhe outro psicólogo com vínculo ativo e o fluxo retorna ao passo 5.
+•	A3 – Cancelar operação: o atendente cancela a qualquer momento e nenhum dado é gravado.
+
 ## Fluxos de exceção
-A fazer...
+•	E1 – Paciente sem vínculo ativo: o sistema informa o problema e impede o agendamento.
+•	E2 – Conflito de horário (horário ocupado por outro atendente): o sistema informa e retorna ao passo 5.
+•	E3 – Falha ao gravar: o sistema exibe erro, não grava o agendamento e registra a falha.
+
 
 ## Diagramas relacionados
 - [Casos de uso](../diagrama-casos-de-uso.md)
