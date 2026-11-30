@@ -86,15 +86,27 @@ classDiagram
 ```
 
 ## Objetivo
-A fazer...
+Mostrar uma instância concreta do modelo de domínio em um instante específico: um agendamento já confirmado, com todos os objetos envolvidos e seus valores reais. O diagrama valida o diagrama de classes com um exemplo e ajuda a entender, com dados fictícios, como os objetos se relacionam quando o fluxo de agendamento termina com sucesso.
 
 ## Como ler o diagrama
-A fazer...
+Cada caixa é um objeto no formato nome : Classe (por exemplo, ag1 : Agendamento), seguido dos valores atuais dos atributos. As linhas representam vínculos entre objetos, com o rótulo do papel (possui, participa, atende, é atendido, define, atua em, concede).
+Cenário retratado: o atendente atd1 (perfil ATENDENTE) é responsável pela operação. O paciente pac1 e a psicóloga psi1 estão ligados pelo vínculo vin1 (ATIVO). A psicóloga define a disponibilidade disp1 (segundas-feiras, das 13h às 18h) e atua na área de Clínica. O agendamento ag1, de 07/12/2026 das 14h00 às 14h50, está com status CONFIRMADO e sem motivo de cancelamento. O perfil PSICOLOGO concede a permissão AGENDA_CONFIRMAR (recurso agendamento, ação confirmar), que habilita a confirmação.
+
 
 ## Relação com o sistema
+•	Casos de uso relacionados: UC-09, UC-10, UC-11, UC-12.
+•	Classes/componentes envolvidos: Psicologo, Usuario, Perfil, Permissao, AreaAtuacao, Paciente, Vinculo, Disponibilidade, Agendamento.
+•	Requisitos funcionais: confirmação de agendamento pelo psicólogo; consulta de disponibilidade; manutenção de vínculo entre paciente e psicólogo.
+•	Requisitos não funcionais: os dados do exemplo são fictícios e a senha aparece apenas como hash.
+•	Regras de negócio: o horário confirmado deve estar contido na disponibilidade vigente do psicólogo, o vínculo deve estar ATIVO e somente perfis com a permissão AGENDA_CONFIRMAR podem confirmar.
+
 - Casos de uso relacionados: UC-09, UC-10, UC-11, UC-12
 - Classes/componentes envolvidos: `Psicologo`, `Usuario`, `Perfil`, `Permissao`, `AreaAtuacao`, `Paciente`, `Vinculo`, `Disponibilidade`, `Agendamento`
 - Requisitos (RF/RNF/RN): A fazer...
 
 ## Decisões e justificativas
-A fazer...
+•	Foi escolhido o cenário de agendamento confirmado por ser o estado em que todos os objetos relevantes (vínculo, disponibilidade, permissão) estão presentes e coerentes entre si.
+•	O horário do agendamento (14h00 às 14h50) está dentro da janela da disponibilidade (13h00 às 18h00, segunda-feira) e dentro da vigência (01/11/2026 a 31/12/2026), o que demonstra a regra de cobertura de horário.
+•	A permissão AGENDA_CONFIRMAR aparece ligada ao perfil PSICOLOGO para evidenciar que a confirmação é controlada por perfil, e não por usuário individual.
+•	Todos os dados são fictícios (nomes, e-mails, telefone e registro profissional), para que o diagrama possa ser compartilhado sem expor informações pessoais.
+
