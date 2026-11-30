@@ -58,10 +58,16 @@ Derivado de [`classes-dominio.md`](../03-estrutura/classes-dominio.md) e impleme
 | Um vínculo ATIVO por par | MySQL não tem índice único parcial (`WHERE status = 'ATIVO'`). A regra é garantida em `ServicoCadastros.vincular()` com consulta `RepositorioVinculo.buscarAtivo()` dentro de transação; o índice `ix_vinculo_par_status` apoia a verificação. |
 | Conflito de agendamento | Garantido por `ServicoAgenda.verificarDisponibilidade()` (UC-21) com apoio do índice `ix_agend_psicologo_inicio`. |
 
-## Justificativa de normalização
+## Decisões e justificativas
+- 1NF: Todos os atributos do modelo contêm apenas valores atômicos e indivisíveis. Nenhuma tabela possui grupos repetitivos, matrizes ou listas em suas colunas. Atributos multivalorados do domínio conceitual (como os papéis de um usuário, permissões de um perfil, áreas de atuação de um psicólogo e horários de disponibilidade) foram rigorosamente segregados em tabelas associativas e independentes (usuario_perfil, perfil_permissao, psicologo_area_atuacao, disponibilidade), garantindo a atomicidade estrita dos dados.
 
-A fazer...
+- 2NF: O modelo atende à 1NF e todas as colunas que não compõem a chave primária dependem funcionalmente de toda a chave primária, eliminando dependências parciais. Nas tabelas associativas e compostas, a chave primária é formada exclusivamente pelas chaves estrangeiras que identificam as entidades relacionadas, assegurando que nenhum atributo dependa apenas de uma fração da chave primária.
+
+- 3NF: O modelo atende à 2NF e não possui dependências transitivas, ou seja, nenhum atributo não-chave depende de outro atributo não-chave. Informações cadastrais de autenticação (usuario), perfis específicos (psicologo, paciente), vínculos terapêuticos e transações (agendamento, atendimento, registro_auditoria) estão isolados em suas respectivas entidades, evitando redundâncias e garantindo que alterações de atributos descritivos afetem apenas o registro correspondente, preservando a integridade transacional da plataforma.
 
 ## Estratégia de herança
+- Divisão de Responsabilidades: A tabela principal usuario concentra todos os atributos comuns de autenticação, identidade e controle de acesso como id, nome, email, senha_hash, status e tentativas_falhas. E a tabela específica psicologo armazena exclusivamente os dados privativos da profissão em registro_profissional e apresentacao.
 
-A fazer...
+- Relacionamento PK/FK: A coluna usuario_id na tabela psicologo atua simultaneamente como Chave Primária (PK) e Chave Estrangeira (FK) fazendo referência a usuario(id) com restrição ON DELETE RESTRICT.
+
+- Herança de Comportamento e Estado: O psicólogo não possui uma regra de status isolada, herdando diretamente o controle de ciclo de vida como ATIVO e BLOQUEADO da tabela de usuário.
