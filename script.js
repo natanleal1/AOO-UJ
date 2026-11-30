@@ -1,24 +1,25 @@
 // Site da Psicodata: lê os .md do próprio repositório, então qualquer texto
 // que a equipe escrever nas seções dos diagramas aparece aqui automaticamente.
+// A interface tem português e inglês; o conteúdo dos .md fica no idioma original (português).
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
 
 const DIAGRAMAS = [
-  { id: "contexto", grupo: "Requisitos", titulo: "Diagrama de contexto", arquivo: "01-requisitos/diagrama-contexto.md" },
-  { id: "casos-de-uso", grupo: "Casos de uso", titulo: "Diagrama de casos de uso", arquivo: "02-casos-de-uso/diagrama-casos-de-uso.md" },
-  { id: "classes", grupo: "Estrutura", titulo: "Classes de domínio", arquivo: "03-estrutura/classes-dominio.md" },
-  { id: "objetos", grupo: "Estrutura", titulo: "Objetos - agendamento confirmado", arquivo: "03-estrutura/diagrama-objetos.md" },
-  { id: "estados-agendamento", grupo: "Estrutura", titulo: "Estados - Agendamento", arquivo: "03-estrutura/estados-agendamento.md" },
-  { id: "estados-usuario", grupo: "Estrutura", titulo: "Estados - Usuario", arquivo: "03-estrutura/estados-usuario.md" },
-  { id: "sequencia-uc01", grupo: "Comportamento", titulo: "Sequência - UC-01 Autenticar", arquivo: "04-comportamento/sequencia-UC-01-autenticar.md" },
-  { id: "sequencia-uc04", grupo: "Comportamento", titulo: "Sequência - UC-04 Permissões", arquivo: "04-comportamento/sequencia-UC-04-gerenciar-permissoes.md" },
-  { id: "sequencia-uc11", grupo: "Comportamento", titulo: "Sequência - UC-11 Agendar", arquivo: "04-comportamento/sequencia-UC-11-agendar-consulta.md" },
-  { id: "sequencia-uc13", grupo: "Comportamento", titulo: "Sequência - UC-13 Cancelar", arquivo: "04-comportamento/sequencia-UC-13-cancelar-e-notificar.md" },
-  { id: "comunicacao", grupo: "Comportamento", titulo: "Comunicação - cancelamento", arquivo: "04-comportamento/comunicacao-cancelamento-lista-espera.md" },
-  { id: "atividades", grupo: "Comportamento", titulo: "Atividades - agendar consulta", arquivo: "04-comportamento/atividades-agendamento.md" },
-  { id: "pacotes", grupo: "Arquitetura", titulo: "Pacotes", arquivo: "05-arquitetura/pacotes.md" },
-  { id: "componentes", grupo: "Arquitetura", titulo: "Componentes", arquivo: "05-arquitetura/componentes.md" },
-  { id: "implantacao", grupo: "Arquitetura", titulo: "Implantação", arquivo: "05-arquitetura/implantacao.md" },
-  { id: "der", grupo: "Persistência", titulo: "DER lógico", arquivo: "06-persistencia/der-logico.md" },
+  { id: "contexto", grupo: "Requisitos", titulo: "Diagrama de contexto", en: "Context diagram", arquivo: "01-requisitos/diagrama-contexto.md" },
+  { id: "casos-de-uso", grupo: "Casos de uso", titulo: "Diagrama de casos de uso", en: "Use case diagram", arquivo: "02-casos-de-uso/diagrama-casos-de-uso.md" },
+  { id: "classes", grupo: "Estrutura", titulo: "Classes de domínio", en: "Domain classes", arquivo: "03-estrutura/classes-dominio.md" },
+  { id: "objetos", grupo: "Estrutura", titulo: "Objetos - agendamento confirmado", en: "Objects - confirmed appointment", arquivo: "03-estrutura/diagrama-objetos.md" },
+  { id: "estados-agendamento", grupo: "Estrutura", titulo: "Estados - Agendamento", en: "States - Appointment", arquivo: "03-estrutura/estados-agendamento.md" },
+  { id: "estados-usuario", grupo: "Estrutura", titulo: "Estados - Usuario", en: "States - User", arquivo: "03-estrutura/estados-usuario.md" },
+  { id: "sequencia-uc01", grupo: "Comportamento", titulo: "Sequência - UC-01 Autenticar", en: "Sequence - UC-01 Authenticate", arquivo: "04-comportamento/sequencia-UC-01-autenticar.md" },
+  { id: "sequencia-uc04", grupo: "Comportamento", titulo: "Sequência - UC-04 Permissões", en: "Sequence - UC-04 Permissions", arquivo: "04-comportamento/sequencia-UC-04-gerenciar-permissoes.md" },
+  { id: "sequencia-uc11", grupo: "Comportamento", titulo: "Sequência - UC-11 Agendar", en: "Sequence - UC-11 Schedule", arquivo: "04-comportamento/sequencia-UC-11-agendar-consulta.md" },
+  { id: "sequencia-uc13", grupo: "Comportamento", titulo: "Sequência - UC-13 Cancelar", en: "Sequence - UC-13 Cancel", arquivo: "04-comportamento/sequencia-UC-13-cancelar-e-notificar.md" },
+  { id: "comunicacao", grupo: "Comportamento", titulo: "Comunicação - cancelamento", en: "Communication - cancellation", arquivo: "04-comportamento/comunicacao-cancelamento-lista-espera.md" },
+  { id: "atividades", grupo: "Comportamento", titulo: "Atividades - agendar consulta", en: "Activities - schedule appointment", arquivo: "04-comportamento/atividades-agendamento.md" },
+  { id: "pacotes", grupo: "Arquitetura", titulo: "Pacotes", en: "Packages", arquivo: "05-arquitetura/pacotes.md" },
+  { id: "componentes", grupo: "Arquitetura", titulo: "Componentes", en: "Components", arquivo: "05-arquitetura/componentes.md" },
+  { id: "implantacao", grupo: "Arquitetura", titulo: "Implantação", en: "Deployment", arquivo: "05-arquitetura/implantacao.md" },
+  { id: "der", grupo: "Persistência", titulo: "DER lógico", en: "Logical ERD", arquivo: "06-persistencia/der-logico.md" },
 ];
 
 // Documentos de apoio: exibidos como texto (tabelas e blocos Mermaid são renderizados).
@@ -34,13 +35,13 @@ const UCS = [
 ].map((n) => `02-casos-de-uso/especificacoes/${n}.md`);
 
 const DOCUMENTOS = [
-  { id: "catalogo", grupo: "Documentos", titulo: "Catálogo de elementos", arquivos: ["00-catalogo/catalogo.md"] },
-  { id: "especificacoes", grupo: "Casos de uso", titulo: "Especificações (UC-01 a UC-21)", arquivos: UCS, indiceUC: true },
-  { id: "modelo-relacional", grupo: "Documentos", titulo: "Modelo relacional", arquivos: ["06-persistencia/modelo-relacional.md"] },
-  { id: "mapeamento", grupo: "Documentos", titulo: "Mapeamento classe ↔ tabela", arquivos: ["06-persistencia/mapeamento-classe-tabela.md"] },
-  { id: "dicionario", grupo: "Documentos", titulo: "Dicionário de dados", arquivos: ["06-persistencia/dicionario-de-dados.md"] },
-  { id: "schema", grupo: "Documentos", titulo: "DDL MySQL 8 (schema.sql)", arquivos: ["06-persistencia/schema.sql"] },
-  { id: "rastreabilidade", grupo: "Documentos", titulo: "Matriz de rastreabilidade", arquivos: ["08-rastreabilidade/matriz-rastreabilidade.md"] },
+  { id: "catalogo", grupo: "Documentos", titulo: "Catálogo de elementos", en: "Element catalog", arquivos: ["00-catalogo/catalogo.md"] },
+  { id: "especificacoes", grupo: "Casos de uso", titulo: "Especificações (UC-01 a UC-21)", en: "Specifications (UC-01 to UC-21)", arquivos: UCS, indiceUC: true },
+  { id: "modelo-relacional", grupo: "Documentos", titulo: "Modelo relacional", en: "Relational model", arquivos: ["06-persistencia/modelo-relacional.md"] },
+  { id: "mapeamento", grupo: "Documentos", titulo: "Mapeamento classe ↔ tabela", en: "Class ↔ table mapping", arquivos: ["06-persistencia/mapeamento-classe-tabela.md"] },
+  { id: "dicionario", grupo: "Documentos", titulo: "Dicionário de dados", en: "Data dictionary", arquivos: ["06-persistencia/dicionario-de-dados.md"] },
+  { id: "schema", grupo: "Documentos", titulo: "DDL MySQL 8 (schema.sql)", en: "MySQL 8 DDL (schema.sql)", arquivos: ["06-persistencia/schema.sql"] },
+  { id: "rastreabilidade", grupo: "Documentos", titulo: "Matriz de rastreabilidade", en: "Traceability matrix", arquivos: ["08-rastreabilidade/matriz-rastreabilidade.md"] },
 ];
 
 // Cada especificação também tem página própria: #uc-01 ... #uc-21
@@ -48,26 +49,144 @@ const PAGINAS_UC = UCS.map((arquivo) => ({ id: arquivo.match(/UC-(\d+)/)[0].toLo
 
 // Pastas do repositório (mesma descrição do README), usadas na página inicial.
 const PASTAS = {
-  "00-catalogo": "Catálogo de atores, casos de uso, classes, serviços e tabelas",
-  "01-requisitos": "Diagrama de contexto",
-  "02-casos-de-uso": "Diagrama de casos de uso e especificações UC-01 a UC-21",
-  "03-estrutura": "Classes de domínio, objetos e máquinas de estados",
-  "04-comportamento": "Diagramas de sequência, comunicação e atividades",
-  "05-arquitetura": "Pacotes, componentes e implantação",
-  "06-persistencia": "DER, modelo relacional, mapeamento, dicionário de dados e DDL MySQL 8",
-  "08-rastreabilidade": "Matriz de rastreabilidade",
+  "00-catalogo": ["Catálogo de atores, casos de uso, classes, serviços e tabelas", "Catalog of actors, use cases, classes, services and tables"],
+  "01-requisitos": ["Diagrama de contexto", "Context diagram"],
+  "02-casos-de-uso": ["Diagrama de casos de uso e especificações UC-01 a UC-21", "Use case diagram and specifications UC-01 to UC-21"],
+  "03-estrutura": ["Classes de domínio, objetos e máquinas de estados", "Domain classes, objects and state machines"],
+  "04-comportamento": ["Diagramas de sequência, comunicação e atividades", "Sequence, communication and activity diagrams"],
+  "05-arquitetura": ["Pacotes, componentes e implantação", "Packages, components and deployment"],
+  "06-persistencia": ["DER, modelo relacional, mapeamento, dicionário de dados e DDL MySQL 8", "ERD, relational model, mapping, data dictionary and MySQL 8 DDL"],
+  "08-rastreabilidade": ["Matriz de rastreabilidade", "Traceability matrix"],
 };
 
 const PAGINAS = [...DIAGRAMAS, ...DOCUMENTOS];
 
 // Relatório do que cada membro fez (fica no fim do menu lateral).
-const EQUIPE = { id: "equipe", titulo: "Relatório da equipe", arquivos: ["docs/relatorio-equipe.md"], equipe: true };
+const EQUIPE = { id: "equipe", titulo: "Relatório da equipe", en: "Team report", arquivos: ["docs/relatorio-equipe.md"], equipe: true };
 const VIDEO = "midia/Psicodata-UNIJORGE-pitch.mp4";
 
 // Seções de texto exibidas abaixo do diagrama (títulos iguais aos dos .md)
 const SECOES = ["Objetivo", "Como ler o diagrama", "Relação com o sistema", "Decisões e justificativas"];
 const PENDENTE = "A fazer...";
-const AVISO_PENDENTE = "Descrição em elaboração pela equipe.";
+
+// ---------- Idioma da interface ----------
+
+const TEXTOS = {
+  pt: {
+    visaoGeral: "Visão geral", inicio: "Início", pitch: "Pitch em vídeo", equipe: "Equipe",
+    slogan: "Plataforma para psicólogos",
+    resumo: (d, n) => `Modelagem Orientada a Objetos · AV3 · ${d} diagramas e ${n} documentos de apoio`,
+    intro: `A <strong>Psicodata</strong> é a plataforma modelada nesta atividade acadêmica: ela centraliza o gerenciamento
+      de psicólogos, pacientes, usuários, agendamentos e atendimentos. Os diagramas abaixo foram feitos em Mermaid e
+      todos os dados de exemplo são fictícios.`,
+    pitchTitulo: "Pitch da Psicodata",
+    pitchDesc: "Apresentação da Psicodata, a plataforma para psicólogos modelada nesta atividade.",
+    semVideo: "Seu navegador não reproduz vídeos MP4.", baixarVideo: "Baixe o vídeo",
+    documento: "Documento", diagrama: "Diagrama",
+    carregando: "Carregando…", carregandoDiagrama: "Carregando diagrama…", renderizando: "Renderizando…",
+    diminuir: "Diminuir", aumentar: "Aumentar", ajustar: "Ajustar",
+    fonte: "Fonte",
+    erroLeitura: (a) => `Não foi possível ler <code>${a}</code>. Abra o site por um servidor (GitHub Pages ou Live Server), não direto pelo arquivo.`,
+    erroDiagrama: "Erro ao renderizar o diagrama",
+    pendente: "Descrição em elaboração pela equipe.", emElaboracao: "em elaboração",
+    situacao: { completa: "Completa", parcial: "Parcial", pendente: "Em elaboração" },
+    ucTitulo: "Especificações de casos de uso",
+    ucResumo: (t, c, p, e) => `${t} casos de uso · ${c} completos · ${p} parciais · ${e} em elaboração · veja também o`,
+    ucDiagrama: "diagrama de casos de uso",
+    especificacoes: "Especificações", outrasUC: "Outras especificações",
+    avisoIdioma: "",
+    tituloSite: "Psicodata - Plataforma para Psicólogos",
+  },
+  en: {
+    visaoGeral: "Overview", inicio: "Home", pitch: "Video pitch", equipe: "Team",
+    slogan: "Platform for psychologists",
+    resumo: (d, n) => `Object-Oriented Modeling · AV3 · ${d} diagrams and ${n} supporting documents`,
+    intro: `<strong>Psicodata</strong> is the platform modeled in this academic assignment: it centralizes the management
+      of psychologists, patients, users, appointments and sessions. The diagrams below were made in Mermaid and all
+      sample data is fictitious.`,
+    pitchTitulo: "Psicodata pitch",
+    pitchDesc: "Presentation of Psicodata, the platform for psychologists modeled in this assignment.",
+    semVideo: "Your browser cannot play MP4 videos.", baixarVideo: "Download the video",
+    documento: "Document", diagrama: "Diagram",
+    carregando: "Loading…", carregandoDiagrama: "Loading diagram…", renderizando: "Rendering…",
+    diminuir: "Zoom out", aumentar: "Zoom in", ajustar: "Fit",
+    fonte: "Source",
+    erroLeitura: (a) => `Could not read <code>${a}</code>. Open the site through a server (GitHub Pages or Live Server), not directly from the file.`,
+    erroDiagrama: "Error rendering the diagram",
+    pendente: "Description being written by the team.", emElaboracao: "in progress",
+    situacao: { completa: "Complete", parcial: "Partial", pendente: "In progress" },
+    ucTitulo: "Use case specifications",
+    ucResumo: (t, c, p, e) => `${t} use cases · ${c} complete · ${p} partial · ${e} in progress · see also the`,
+    ucDiagrama: "use case diagram",
+    especificacoes: "Specifications", outrasUC: "Other specifications",
+    avisoIdioma: "The content of this page was written by the team in Portuguese.",
+    tituloSite: "Psicodata - Platform for Psychologists",
+  },
+};
+
+// Títulos fixos que vêm dos .md (seções e campos padrão) traduzidos só na exibição.
+const TERMOS_EN = {
+  "Requisitos": "Requirements", "Casos de uso": "Use cases", "Estrutura": "Structure", "Comportamento": "Behavior",
+  "Arquitetura": "Architecture", "Persistência": "Persistence", "Documentos": "Documents",
+  "Diagrama": "Diagram", "Objetivo": "Objective", "Como ler o diagrama": "How to read the diagram",
+  "Relação com o sistema": "Relation to the system", "Decisões e justificativas": "Decisions and rationale",
+  "Pré-condições": "Preconditions", "Pós-condições": "Postconditions", "Fluxo principal": "Main flow",
+  "Fluxos alternativos": "Alternative flows", "Fluxos de exceção": "Exception flows",
+  "Diagramas relacionados": "Related diagrams", "Classes envolvidas": "Classes involved",
+  "ID": "ID", "Módulo": "Module", "Ator principal": "Primary actor", "Atores secundários": "Secondary actors",
+  "Prioridade": "Priority", "Responsável": "Owner", "Requisitos rastreados (RF/RN)": "Traced requirements (FR/BR)",
+};
+
+function idiomaSalvo() {
+  try {
+    return localStorage.getItem("idioma") === "en" ? "en" : "pt";
+  } catch (e) {
+    return "pt";
+  }
+}
+
+let idioma = idiomaSalvo();
+const t = (chave) => TEXTOS[idioma][chave];
+const termo = (pt) => (idioma === "en" && TERMOS_EN[pt]) || pt;
+const tituloDe = (d) => (idioma === "en" && d.en) || d.titulo;
+
+function aplicarIdiomaEstatico() {
+  document.documentElement.lang = idioma === "en" ? "en" : "pt-BR";
+  const en = idioma === "en";
+  document.querySelectorAll("[data-pt]").forEach((el) => {
+    el.textContent = en ? el.dataset.en : el.dataset.pt;
+  });
+  document.querySelectorAll("[data-pt-label]").forEach((el) => {
+    el.setAttribute("aria-label", en ? el.dataset.enLabel : el.dataset.ptLabel);
+  });
+  document.querySelectorAll("[data-pt-href]").forEach((el) => {
+    el.href = en ? el.dataset.enHref : el.dataset.ptHref;
+  });
+  document.querySelector('meta[name="description"]').content = en
+    ? "Psicodata: object-oriented modeling of a platform for psychologists - diagrams, documents and video pitch (academic assignment AV3)."
+    : "Psicodata: modelagem orientada a objetos de uma plataforma para psicólogos - diagramas, documentos e pitch em vídeo (atividade acadêmica AV3).";
+  const btn = document.getElementById("idioma-btn");
+  btn.textContent = idioma === "en" ? "PT" : "EN";
+  btn.setAttribute("aria-label", idioma === "en" ? "Mudar para português" : "Switch to English");
+  btn.setAttribute("lang", idioma === "en" ? "pt-BR" : "en");
+}
+
+function trocarIdioma() {
+  idioma = idioma === "en" ? "pt" : "en";
+  try {
+    localStorage.setItem("idioma", idioma);
+  } catch (e) {
+    // sem armazenamento: a troca vale só nesta visita
+  }
+  aplicarIdiomaEstatico();
+  rotear();
+}
+
+function avisoConteudo() {
+  return idioma === "en" ? `<p class="aviso-idioma" lang="en">${t("avisoIdioma")}</p>` : "";
+}
+
+// ---------- Páginas ----------
 
 mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", maxTextSize: 200000 });
 
@@ -89,40 +208,48 @@ function esc(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+function pendente() {
+  return `<p class="pendente">${t("pendente")}</p>`;
+}
+
 function markdown(texto) {
   texto = texto
     .replace(/^[ \t]*[•●▪◦][ \t]*/gm, "- ") // listas coladas do Word ("•<tab>texto")
-    .replace(/^A fazer\.\.\.[ \t]*$/gm, `<p class="pendente">${AVISO_PENDENTE}</p>`)
-    .replace(/\| *A fazer\.\.\. *\|/g, "| _em elaboração_ |");
+    .replace(/^A fazer\.\.\.[ \t]*$/gm, pendente())
+    .replace(/\| *A fazer\.\.\. *\|/g, `| _${t("emElaboracao")}_ |`);
   return DOMPurify.sanitize(marked.parse(texto));
+}
+
+function fonte(arquivo) {
+  return `<p class="notacao">${t("fonte")}: <a href="${esc(arquivo)}">${esc(arquivo)}</a></p>`;
 }
 
 function montarNav(atual) {
   const marcar = (id) => (id === atual ? 'aria-current="page"' : "");
-  let html = `<h2>Visão geral</h2><a href="#" ${marcar(null)}>Início</a><a href="#pitch" ${marcar("pitch")}>Pitch em vídeo</a>`;
+  let html = `<h2>${t("visaoGeral")}</h2><a href="#" ${marcar(null)}>${t("inicio")}</a><a href="#pitch" ${marcar("pitch")}>${t("pitch")}</a>`;
   for (const [grupo, itens] of grupos()) {
-    html += `<h2>${esc(grupo)}</h2>`;
+    html += `<h2>${esc(termo(grupo))}</h2>`;
     for (const d of itens) {
-      html += `<a href="#${d.id}" ${marcar(d.id)}>${esc(d.titulo)}</a>`;
+      html += `<a href="#${d.id}" ${marcar(d.id)}>${esc(tituloDe(d))}</a>`;
     }
   }
-  html += `<h2>Equipe</h2><a href="#${EQUIPE.id}" ${marcar(EQUIPE.id)}>${esc(EQUIPE.titulo)}</a>`;
+  html += `<h2>${t("equipe")}</h2><a href="#${EQUIPE.id}" ${marcar(EQUIPE.id)}>${esc(tituloDe(EQUIPE))}</a>`;
   nav.innerHTML = html;
 }
 
 function cartaoVideo() {
   return `
     <section class="cartao video-cartao">
-      <h2>Pitch da Psicodata</h2>
+      <h2>${t("pitchTitulo")}</h2>
       <video controls preload="metadata" playsinline src="${VIDEO}">
-        Seu navegador não reproduz vídeos MP4. <a href="${VIDEO}">Baixe o vídeo</a>.
+        ${t("semVideo")} <a href="${VIDEO}">${t("baixarVideo")}</a>.
       </video>
     </section>`;
 }
 
 function paginaPitch() {
-  conteudo.innerHTML = `<h1>Pitch em vídeo</h1>
-    <p class="notacao">Apresentação da Psicodata, a plataforma para psicólogos modelada nesta atividade.</p>
+  conteudo.innerHTML = `<h1>${t("pitch")}</h1>
+    <p class="notacao">${t("pitchDesc")}</p>
     <div class="intro">${cartaoVideo()}</div>`;
 }
 
@@ -130,12 +257,10 @@ function paginaInicial() {
   let html = `
     <section class="intro">
       <h1 class="titulo-marca">Psico<span>data</span></h1>
-      <p class="slogan">Plataforma para psicólogos</p>
-      <p class="notacao">Modelagem Orientada a Objetos · AV3 · ${DIAGRAMAS.length} diagramas e ${DOCUMENTOS.length} documentos de apoio</p>
+      <p class="slogan">${t("slogan")}</p>
+      <p class="notacao">${t("resumo")(DIAGRAMAS.length, DOCUMENTOS.length)}</p>
       <div class="cartao">
-        <p>A <strong>Psicodata</strong> é a plataforma modelada nesta atividade acadêmica: ela centraliza o gerenciamento
-        de psicólogos, pacientes, usuários, agendamentos e atendimentos. Os diagramas abaixo foram feitos em Mermaid e
-        todos os dados de exemplo são fictícios.</p>
+        <p>${t("intro")}</p>
         <ul class="equipe">
           <li>Natan Leal</li><li>Edson Damasio</li><li>Mateus Fiuza</li><li>Davi Luis</li>
         </ul>
@@ -145,9 +270,10 @@ function paginaInicial() {
   const porPasta = new Map(Object.keys(PASTAS).map((p) => [p, []]));
   for (const d of PAGINAS) porPasta.get((d.arquivo || d.arquivos[0]).split("/")[0]).push(d);
   for (const [pasta, itens] of porPasta) {
-    html += `<h2 class="grupo-titulo">${esc(pasta)}</h2><p class="pasta-desc">${esc(PASTAS[pasta])}</p><div class="grade">`;
+    const desc = PASTAS[pasta][idioma === "en" ? 1 : 0];
+    html += `<h2 class="grupo-titulo">${esc(pasta)}</h2><p class="pasta-desc">${esc(desc)}</p><div class="grade">`;
     for (const d of itens) {
-      html += `<a href="#${d.id}"><small>${d.arquivos ? "Documento" : "Diagrama"}</small>${esc(d.titulo)}</a>`;
+      html += `<a href="#${d.id}"><small>${d.arquivos ? t("documento") : t("diagrama")}</small>${esc(tituloDe(d))}</a>`;
     }
     html += `</div>`;
   }
@@ -166,11 +292,9 @@ function separarSecoes(md) {
 }
 
 function textoSecao(titulo, corpo) {
-  if (!corpo || corpo === PENDENTE) {
-    return `<p class="pendente">${AVISO_PENDENTE}</p>`;
-  }
+  if (!corpo || corpo === PENDENTE) return pendente();
   if (titulo === "Relação com o sistema") {
-    corpo = corpo.replaceAll(PENDENTE, `_${AVISO_PENDENTE}_`);
+    corpo = corpo.replaceAll(PENDENTE, `_${t("pendente")}_`);
   }
   return markdown(corpo);
 }
@@ -184,48 +308,51 @@ async function lerArquivo(arquivo) {
 }
 
 function erroLeitura(titulo, arquivo) {
-  conteudo.innerHTML = `<h1>${esc(titulo)}</h1>
-    <p class="erro">Não foi possível ler <code>${esc(arquivo)}</code>. Abra o site por um servidor
-    (GitHub Pages ou Live Server), não direto pelo arquivo.</p>`;
+  conteudo.innerHTML = `<h1>${esc(titulo)}</h1><p class="erro">${t("erroLeitura")(esc(arquivo))}</p>`;
+}
+
+function erroDiagrama(e) {
+  return `<p class="erro">${t("erroDiagrama")}: ${esc(String(e.message || e))}</p>`;
 }
 
 async function paginaDiagrama(d) {
-  conteudo.innerHTML = `<h1>${esc(d.titulo)}</h1><p class="carregando">Carregando diagrama…</p>`;
+  conteudo.innerHTML = `<h1>${esc(tituloDe(d))}</h1><p class="carregando">${t("carregandoDiagrama")}</p>`;
   let md;
   try {
     md = await lerArquivo(d.arquivo);
   } catch (e) {
-    erroLeitura(d.titulo, d.arquivo);
+    erroLeitura(tituloDe(d), d.arquivo);
     return;
   }
 
-  const titulo = (md.match(/^# (.+)$/m) || [, d.titulo])[1];
+  // Em inglês o título vem da interface; em português, do próprio .md.
+  const titulo = idioma === "en" ? d.en : (md.match(/^# (.+)$/m) || [, d.titulo])[1];
   const notacao = (md.match(/^Notação: (.+)$/m) || [, ""])[1];
   const codigo = (md.match(/```mermaid\n([\s\S]*?)\n```/) || [, ""])[1];
   const secoes = separarSecoes(md);
 
-  let html = `<h1>${esc(titulo)}</h1><p class="notacao">${esc(notacao)}</p>
+  let html = `<h1>${esc(titulo)}</h1><p class="notacao">${esc(notacao)}</p>${avisoConteudo()}
     <section class="cartao">
       <div class="diagrama-barra">
-        <h2>Diagrama</h2>
+        <h2>${termo("Diagrama")}</h2>
         <div class="zoom" role="group" aria-label="Zoom">
-          <button type="button" data-zoom="-1" aria-label="Diminuir">−</button>
+          <button type="button" data-zoom="-1" aria-label="${t("diminuir")}">−</button>
           <span id="zoom-valor">100%</span>
-          <button type="button" data-zoom="1" aria-label="Aumentar">+</button>
-          <button type="button" data-zoom="0">Ajustar</button>
+          <button type="button" data-zoom="1" aria-label="${t("aumentar")}">+</button>
+          <button type="button" data-zoom="0">${t("ajustar")}</button>
         </div>
       </div>
-      <div class="diagrama" id="diagrama"><p class="carregando">Renderizando…</p></div>
+      <div class="diagrama" id="diagrama"><p class="carregando">${t("renderizando")}</p></div>
     </section>`;
   for (const s of SECOES) {
-    html += `<section class="cartao doc">${"<h2>" + esc(s) + "</h2>"}${textoSecao(s, secoes[s])}</section>`;
+    html += `<section class="cartao doc"><h2>${esc(termo(s))}</h2>${textoSecao(s, secoes[s])}</section>`;
   }
   // Seções a mais que a equipe incluir no .md também aparecem.
   for (const [s, corpo] of Object.entries(secoes)) {
     if (s === "Diagrama" || SECOES.includes(s) || !corpo) continue;
-    html += `<section class="cartao doc"><h2>${esc(s)}</h2>${markdown(corpo)}</section>`;
+    html += `<section class="cartao doc"><h2>${esc(termo(s))}</h2>${markdown(corpo)}</section>`;
   }
-  html += `<p class="notacao">Fonte: <a href="${esc(d.arquivo)}">${esc(d.arquivo)}</a></p>`;
+  html += fonte(d.arquivo);
   conteudo.innerHTML = html;
   conteudo.querySelectorAll(".doc").forEach((el) => ajustarLinks(el, d.arquivo));
 
@@ -235,7 +362,7 @@ async function paginaDiagrama(d) {
     alvo.innerHTML = svg;
     prepararZoom(alvo.querySelector("svg"));
   } catch (e) {
-    alvo.innerHTML = `<p class="erro">Erro ao renderizar o diagrama: ${esc(String(e.message || e))}</p>`;
+    alvo.innerHTML = erroDiagrama(e);
   }
 }
 
@@ -260,7 +387,7 @@ async function renderizarMermaid(raiz) {
       const { svg } = await mermaid.render(`mmd-${++renderizacoes}`, bloco.textContent);
       caixa.innerHTML = svg;
     } catch (e) {
-      caixa.innerHTML = `<p class="erro">Erro ao renderizar o diagrama: ${esc(String(e.message || e))}</p>`;
+      caixa.innerHTML = erroDiagrama(e);
     }
     bloco.parentElement.replaceWith(caixa);
   }
@@ -277,32 +404,30 @@ function lerUC(md, arquivo) {
   }
   const secoes = separarSecoes(md);
   const textuais = ["Objetivo", "Pré-condições", "Pós-condições", "Fluxo principal", "Fluxos alternativos", "Fluxos de exceção"];
-  const pendentes = textuais.filter((t) => !secoes[t] || secoes[t] === PENDENTE).length;
+  const pendentes = textuais.filter((s) => !secoes[s] || secoes[s] === PENDENTE).length;
   const situacao = pendentes === textuais.length ? "pendente"
     : pendentes || Object.values(campos).includes(PENDENTE) ? "parcial" : "completa";
   return { titulo, codigo, nome, campos, secoes, situacao };
 }
 
-const ROTULO_SITUACAO = { completa: "Completa", parcial: "Parcial", pendente: "Em elaboração" };
-
 function selo(situacao) {
-  return `<span class="selo selo-${situacao}">${ROTULO_SITUACAO[situacao]}</span>`;
+  return `<span class="selo selo-${situacao}">${t("situacao")[situacao]}</span>`;
 }
 
 async function paginaIndiceUC(d) {
-  conteudo.innerHTML = `<h1>${esc(d.titulo)}</h1><p class="carregando">Carregando…</p>`;
+  conteudo.innerHTML = `<h1>${esc(tituloDe(d))}</h1><p class="carregando">${t("carregando")}</p>`;
   let textos;
   try {
     textos = await Promise.all(d.arquivos.map(lerArquivo));
   } catch (e) {
-    erroLeitura(d.titulo, d.arquivos[0]);
+    erroLeitura(tituloDe(d), d.arquivos[0]);
     return;
   }
   const ucs = textos.map((md, i) => ({ ...lerUC(md, d.arquivos[i]), id: PAGINAS_UC[i].id }));
   const contagem = (s) => ucs.filter((u) => u.situacao === s).length;
-  let html = `<h1>Especificações de casos de uso</h1>
-    <p class="notacao">${ucs.length} casos de uso · ${contagem("completa")} completos · ${contagem("parcial")} parciais ·
-    ${contagem("pendente")} em elaboração · veja também o <a href="#casos-de-uso">diagrama de casos de uso</a></p>
+  let html = `<h1>${t("ucTitulo")}</h1>
+    <p class="notacao">${t("ucResumo")(ucs.length, contagem("completa"), contagem("parcial"), contagem("pendente"))}
+    <a href="#casos-de-uso">${t("ucDiagrama")}</a></p>${avisoConteudo()}
     <div class="grade grade-uc">`;
   for (const u of ucs) {
     html += `<a href="#${u.id}">
@@ -316,7 +441,7 @@ async function paginaIndiceUC(d) {
 }
 
 async function paginaUC(p) {
-  conteudo.innerHTML = `<p class="carregando">Carregando…</p>`;
+  conteudo.innerHTML = `<p class="carregando">${t("carregando")}</p>`;
   let md;
   try {
     md = await lerArquivo(p.arquivo);
@@ -330,41 +455,41 @@ async function paginaUC(p) {
   const ant = PAGINAS_UC[i - 1];
   const prox = PAGINAS_UC[i + 1];
 
-  let html = `<p class="migalha"><a href="#especificacoes">Especificações</a> / ${esc(u.codigo)}</p>
-    <h1>${esc(u.titulo)}</h1><p class="notacao">${selo(u.situacao)}</p>
+  let html = `<p class="migalha"><a href="#especificacoes">${t("especificacoes")}</a> / ${esc(u.codigo)}</p>
+    <h1>${esc(u.titulo)}</h1><p class="notacao">${selo(u.situacao)}</p>${avisoConteudo()}
     <section class="cartao"><dl class="ficha">`;
   for (const [campo, valor] of Object.entries(u.campos)) {
-    const v = valor === PENDENTE ? `<em class="texto-pendente">em elaboração</em>` : esc(valor);
-    html += `<div><dt>${esc(campo)}</dt><dd>${v}</dd></div>`;
+    const v = valor === PENDENTE ? `<em class="texto-pendente">${t("emElaboracao")}</em>` : esc(valor);
+    html += `<div><dt>${esc(termo(campo))}</dt><dd>${v}</dd></div>`;
   }
   html += `</dl></section>`;
   for (const [titulo, corpo] of Object.entries(u.secoes)) {
-    html += `<section class="cartao doc"><h2>${esc(titulo)}</h2>${corpo ? markdown(corpo) : `<p class="pendente">${AVISO_PENDENTE}</p>`}</section>`;
+    html += `<section class="cartao doc"><h2>${esc(termo(titulo))}</h2>${corpo ? markdown(corpo) : pendente()}</section>`;
   }
-  html += `<nav class="paginacao" aria-label="Outras especificações">
+  html += `<nav class="paginacao" aria-label="${t("outrasUC")}">
       ${ant ? `<a href="#${ant.id}">← ${ant.id.toUpperCase()}</a>` : "<span></span>"}
       ${prox ? `<a href="#${prox.id}">${prox.id.toUpperCase()} →</a>` : "<span></span>"}
     </nav>
-    <p class="notacao">Fonte: <a href="${esc(p.arquivo)}">${esc(p.arquivo)}</a></p>`;
+    ${fonte(p.arquivo)}`;
   conteudo.innerHTML = html;
   conteudo.querySelectorAll(".doc").forEach((el) => ajustarLinks(el, p.arquivo));
 }
 
 async function paginaDocumento(d) {
-  conteudo.innerHTML = `<h1>${esc(d.titulo)}</h1><p class="carregando">Carregando…</p>`;
+  conteudo.innerHTML = `<h1>${esc(tituloDe(d))}</h1><p class="carregando">${t("carregando")}</p>`;
   let textos;
   try {
     textos = await Promise.all(d.arquivos.map(lerArquivo));
   } catch (e) {
-    erroLeitura(d.titulo, d.arquivos[0]);
+    erroLeitura(tituloDe(d), d.arquivos[0]);
     return;
   }
 
-  const fonte = (arq) => `<p class="notacao">Fonte: <a href="${esc(arq)}">${esc(arq)}</a></p>`;
   const md = textos[0];
-  const titulo = md.match(/^# (.+)$/m);
-  conteudo.innerHTML = `<h1>${esc(titulo ? titulo[1] : d.titulo)}</h1>
-    <section class="cartao doc" data-arquivo="${esc(d.arquivos[0])}">${markdown(titulo ? md.replace(/^# .+$/m, "") : md)}</section>
+  const tituloMd = md.match(/^# (.+)$/m);
+  const titulo = idioma === "en" || !tituloMd ? tituloDe(d) : tituloMd[1];
+  conteudo.innerHTML = `<h1>${esc(titulo)}</h1>${avisoConteudo()}
+    <section class="cartao doc" data-arquivo="${esc(d.arquivos[0])}">${markdown(tituloMd ? md.replace(/^# .+$/m, "") : md)}</section>
     ${fonte(d.arquivos[0])}`;
   conteudo.querySelectorAll("[data-arquivo]").forEach((el) => ajustarLinks(el, el.dataset.arquivo));
   if (d.equipe) decorarEquipe();
@@ -434,15 +559,15 @@ async function rotear() {
   nav.classList.remove("aberta");
   menuBtn.setAttribute("aria-expanded", "false");
   if (d) {
-    document.title = `${d.titulo} - Psicodata`;
+    document.title = `${tituloDe(d)} - Psicodata`;
     await (d.indiceUC ? paginaIndiceUC(d) : d.arquivos ? paginaDocumento(d) : paginaDiagrama(d));
   } else if (uc) {
     await paginaUC(uc);
   } else if (id === "pitch") {
-    document.title = "Pitch em vídeo - Psicodata";
+    document.title = `${t("pitch")} - Psicodata`;
     paginaPitch();
   } else {
-    document.title = "Psicodata - Plataforma para Psicólogos";
+    document.title = t("tituloSite");
     paginaInicial();
   }
   window.scrollTo(0, 0);
@@ -452,5 +577,7 @@ menuBtn.addEventListener("click", () => {
   const aberta = nav.classList.toggle("aberta");
   menuBtn.setAttribute("aria-expanded", String(aberta));
 });
+document.getElementById("idioma-btn").addEventListener("click", trocarIdioma);
 window.addEventListener("hashchange", rotear);
+aplicarIdiomaEstatico();
 rotear();

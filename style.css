@@ -162,6 +162,18 @@ details.cartao > :last-child { margin-bottom: 16px; }
 .github-link:hover { background: rgba(255,255,255,.1); }
 .github-link svg { width: 18px; height: 18px; }
 
+/* Troca de idioma */
+.idioma-btn {
+  font: inherit; font-size: .85rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--primaria); background: var(--destaque);
+  border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer;
+}
+.idioma-btn:hover { filter: brightness(1.06); }
+.aviso-idioma {
+  font-size: .88rem; color: var(--texto-suave);
+  background: var(--primaria-clara); border-radius: 6px; padding: 8px 12px; margin: -8px 0 16px;
+}
+
 /* Relatório da equipe */
 .membro { border-top: 1px solid var(--borda); padding-top: 16px; margin-top: 18px; }
 .membro-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
@@ -194,6 +206,9 @@ details.cartao > :last-child { margin-bottom: 16px; }
   text-align: center; color: var(--texto-suave); font-size: .82rem;
   padding: 16px; border-top: 1px solid var(--borda); background: var(--superficie);
 }
+.rodape p { margin: 0; }
+.rodape .licenca { margin-top: 6px; font-size: .78rem; }
+.rodape a { color: var(--azul); }
 
 /* Celular */
 @media (max-width: 860px) {
