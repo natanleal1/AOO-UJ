@@ -61,15 +61,27 @@ sequenceDiagram
 ```
 
 ## Objetivo
-A fazer...
+Mostrar como o atendente agenda uma consulta e quais verificações a Psicodata faz antes de gravar: o paciente precisa ter vínculo ativo com o psicólogo, o horário precisa estar dentro da disponibilidade e não pode haver conflito com outro agendamento. Quando não há horário, o diagrama mostra como o paciente pode entrar na lista de espera.
 
 ## Como ler o diagrama
-A fazer...
+Os participantes ficam no topo e o tempo corre de cima para baixo. As mensagens são numeradas na ordem em que acontecem. Seta cheia é uma chamada e seta tracejada é o retorno. O bloco `alt` mostra caminhos alternativos (só um deles acontece), `opt` é um trecho que só acontece se a condição for verdadeira, `loop` se repete e as notas explicam o que ocorre dentro de um objeto. O retângulo sombreado marca o trecho incluído de outro caso de uso.
+
+Fluxo:
+1. O atendente escolhe paciente, psicólogo e horário, e a `InterfaceWeb` chama `agendar(...)` no `ServicoAgenda` (mensagens 1 e 2).
+2. O serviço procura um vínculo ativo entre os dois no `RepositorioVinculo`. **Primeiro `alt` - sem vínculo `ATIVO`:** o agendamento é recusado com o erro "paciente sem vínculo ativo".
+3. **Trecho sombreado («include» UC-21):** o serviço busca o psicólogo e pergunta `estaDisponivel(inicio, fim)`. O psicólogo delega a `Disponibilidade.cobre(...)`. Depois o serviço lista os agendamentos do período e, no `loop`, pergunta a cada um se `conflitaCom` o novo.
+4. **Segundo `alt` - horário indisponível ou com conflito:** a interface oferece a lista de espera. Se o paciente aceitar (bloco `opt`, «extend» UC-18), o `ServicoListaEspera` cria uma entrada `AGUARDANDO`.
+5. **Horário livre:** o novo `Agendamento` é criado com status `SOLICITADO`, salvo no `RepositorioAgenda` e registrado na auditoria como `AGENDAMENTO_CRIADO`. O atendente recebe a confirmação da solicitação.
 
 ## Relação com o sistema
 - Casos de uso relacionados: UC-11, UC-18, UC-20, UC-21
 - Classes/componentes envolvidos: `InterfaceWeb`, `ServicoAgenda`, `RepositorioVinculo`, `RepositorioPsicologo`, `Psicologo`, `Disponibilidade`, `RepositorioAgenda`, `Agendamento`, `ServicoListaEspera`, `RepositorioListaEspera`, `ServicoAuditoria`
-- Requisitos (RF/RNF/RN): A fazer...
+- Requisitos (RF/RNF/RN): RF03 (agendamentos), RF04 (disponibilidade), RF06 (lista de espera), RF10 (auditoria), RNF04 (confiabilidade), RN03 (disponibilidade profissional), RN04 (conflitos de agenda), RN05 (lista de espera). Códigos do [diagrama de contexto](../01-requisitos/diagrama-contexto.md).
 
 ## Decisões e justificativas
-A fazer...
+- **O vínculo é verificado primeiro.** Sem vínculo ativo não faz sentido consultar a agenda, então o fluxo termina cedo e evita buscas desnecessárias.
+- **A verificação de disponibilidade e conflitos é um caso de uso próprio (UC-21) incluído aqui.** A mesma verificação é reaproveitada em outros pontos, como a confirmação (UC-12), sem duplicar a regra.
+- **Cada objeto responde pelo que conhece:** o `Psicologo` sabe se está disponível e delega a `Disponibilidade` a checagem do intervalo, e cada `Agendamento` sabe dizer se conflita com outro. O serviço só coordena.
+- **O agendamento nasce como `SOLICITADO`, não `CONFIRMADO`.** A confirmação depende do psicólogo (UC-12), como mostra a [máquina de estados do agendamento](../03-estrutura/estados-agendamento.md).
+- **A lista de espera é opcional («extend» UC-18).** Ela só entra quando falta horário e o paciente aceita, por isso aparece dentro de um `opt`.
+- **A criação é auditada** (`AGENDAMENTO_CRIADO`) para que se saiba quem agendou e quando.
