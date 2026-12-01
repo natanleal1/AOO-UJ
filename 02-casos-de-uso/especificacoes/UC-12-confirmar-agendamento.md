@@ -6,8 +6,8 @@
 | Ator principal | PSI (Psicólogo) |
 | Atores secundários | ATD (Atendente) |
 | Prioridade | Normal |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Davi Luis |
+| Requisitos rastreados (RF/RN) | RF03, RF05, RF09, RN01, RN06 |
 
 ## Objetivo
 Permitir que o psicólogo confirme os agendamentos pendentes de sua agenda, notificando o atendente para que o paciente seja informado.

@@ -6,8 +6,8 @@
 | Ator principal | PSI (Psicólogo) |
 | Atores secundários | ATD (Atendente), PAC (Paciente) |
 | Prioridade | Normal |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Davi Luis |
+| Requisitos rastreados (RF/RN) | RF03, RF04, RF07, RN01, RN02 |
 
 ## Objetivo
 Permitir a visualização da agenda e das disponibilidades do psicólogo, com filtros por período e status dos agendamentos.

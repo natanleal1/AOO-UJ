@@ -4,7 +4,7 @@ O que cada membro fez no projeto Psicodata (AV3), com base na divisão do [TAREF
 
 | Membro | GitHub | Componente | Commits |
 |---|---|---|---|
-| Natan Leal | [@natanleal1](https://github.com/natanleal1) | Modelagem base, diagramas e site | 14 |
+| Natan Leal | [@natanleal1](https://github.com/natanleal1) | Modelagem base, diagramas e site | 15 |
 | Edson Damasio | [@EdsonDamasio](https://github.com/EdsonDamasio) | Requisitos e casos de uso | 17 |
 | Davi Luis | [@DaviLuisSousaDeJesus](https://github.com/DaviLuisSousaDeJesus) | Estrutura, comportamento e UC-11 a UC-16 | 11 |
 | Mateus Fiuza | [@mateusfiuzza](https://github.com/mateusfiuzza) | Arquitetura, persistência e rastreabilidade | 11 |
@@ -19,6 +19,7 @@ GitHub: [@natanleal1](https://github.com/natanleal1)
 - Incluiu o vídeo do pitch e a identidade visual da Psicodata (logo, cores e favicon).
 - Adicionou ao site o link do repositório, este relatório da equipe, a versão em inglês da interface e a licença CC BY-NC-SA 4.0.
 - Escreveu os textos dos [diagramas de sequência](../04-comportamento/sequencia-UC-01-autenticar.md) (UC-01, UC-04, UC-11 e UC-13).
+- Escreveu as especificações [UC-17](../02-casos-de-uso/especificacoes/UC-17-consultar-informacoes-proprias.md) a [UC-21](../02-casos-de-uso/especificacoes/UC-21-verificar-disponibilidade-conflitos.md), os textos do [diagrama de atividades](../04-comportamento/atividades-agendamento.md) e completou os requisitos rastreados das UC-11 a UC-16 e dos diagramas de classes e de objetos.
 - Escreveu a avaliação de processos pela [ISO/IEC 15504](ISO-15504.md), o modelo de qualidade do produto pela [ISO/IEC 25010](ISO-25010.md) e o [guia de contribuição](CONTRIBUICOES.md).
 - Escreveu o README e o TAREFAS.md com a divisão das tarefas da equipe.
 

@@ -102,7 +102,7 @@ Cenário retratado: o atendente atd1 (perfil ATENDENTE) é responsável pela ope
 
 - Casos de uso relacionados: UC-09, UC-10, UC-11, UC-12
 - Classes/componentes envolvidos: `Psicologo`, `Usuario`, `Perfil`, `Permissao`, `AreaAtuacao`, `Paciente`, `Vinculo`, `Disponibilidade`, `Agendamento`
-- Requisitos (RF/RNF/RN): A fazer...
+- Requisitos (RF/RNF/RN): RF02 (pacientes e vínculos), RF03 (agendamentos), RF04 (disponibilidade), RF05 (confirmação), RNF02 (privacidade), RN01 (controle de permissões), RN03 (disponibilidade profissional), RN04 (conflitos de agenda). Códigos do [diagrama de contexto](../01-requisitos/diagrama-contexto.md).
 
 ## Decisões e justificativas
 •	Foi escolhido o cenário de agendamento confirmado por ser o estado em que todos os objetos relevantes (vínculo, disponibilidade, permissão) estão presentes e coerentes entre si.

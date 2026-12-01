@@ -6,8 +6,8 @@
 | Ator principal | PSI (Psicólogo) |
 | Atores secundários | - |
 | Prioridade | Normal |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Davi Luis |
+| Requisitos rastreados (RF/RN) | RF07, RF08, RN01 |
 
 ## Objetivo
 Permitir que o psicólogo consulte o histórico de atendimentos de seus pacientes, incluindo as anotações registradas.

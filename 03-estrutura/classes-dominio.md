@@ -252,7 +252,7 @@ Sugestão de leitura: comece por Agendamento, que ocupa a região central do dia
 
 - Casos de uso relacionados: UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07, UC-08, UC-09, UC-10, UC-11, UC-12, UC-13, UC-14, UC-15, UC-16, UC-17, UC-18, UC-19, UC-20, UC-21
 - Classes/componentes envolvidos: `Usuario`, `Perfil`, `Permissao`, `Psicologo`, `AreaAtuacao`, `Paciente`, `Vinculo`, `Disponibilidade`, `Agendamento`, `Atendimento`, `AnotacaoAtendimento`, `RegistroAuditoria`, `ListaEspera`, `Notificacao`, `ServicoNotificacao`, `NotificacaoEmail`
-- Requisitos (RF/RNF/RN): A fazer...
+- Requisitos (RF/RNF/RN): RF01 a RF10, RNF01 (segurança), RNF02 (privacidade), RN01 a RN06. Códigos do [diagrama de contexto](../01-requisitos/diagrama-contexto.md).
 
 ## Decisões e justificativas
 •	Perfil e Permissao separados de Usuario: o controle de acesso é feito por perfis que concedem permissões (recurso e ação), o que evita regras de acesso fixas no código e facilita criar novos perfis.

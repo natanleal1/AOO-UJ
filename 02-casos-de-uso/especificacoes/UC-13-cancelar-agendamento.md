@@ -6,8 +6,8 @@
 | Ator principal | PSI (Psicólogo) |
 | Atores secundários | ATD (Atendente), PAC (Paciente) |
 | Prioridade | Crítico |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Davi Luis |
+| Requisitos rastreados (RF/RN) | RF03, RF05, RF06, RF09, RF10, RN01, RN02, RN05, RN06 |
 
 ## Objetivo
 Permitir o cancelamento de um agendamento, liberando o horário, comunicando os envolvidos e oferecendo o horário aos pacientes da lista de espera.

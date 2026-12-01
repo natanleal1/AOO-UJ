@@ -6,8 +6,8 @@
 | Ator principal | PSI (Psicólogo) |
 | Atores secundários | - |
 | Prioridade | Crítico |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Davi Luis |
+| Requisitos rastreados (RF/RN) | RF08, RN01 |
 
 ## Objetivo
 Permitir que o psicólogo registre a realização de um atendimento e suas anotações clínicas, vinculadas ao agendamento correspondente.

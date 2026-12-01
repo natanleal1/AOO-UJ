@@ -6,8 +6,8 @@
 | Ator principal | ATD (Atendente) |
 | Atores secundários | PSI (Psicólogo), ADM (Administrador) |
 | Prioridade | Crítico |
-| Responsável | A fazer... |
-| Requisitos rastreados (RF/RN) | A fazer... |
+| Responsável | Davi Luis |
+| Requisitos rastreados (RF/RN) | RF03, RF06, RF10, RN01, RN03, RN04 |
 
 ## Objetivo
 Permitir que o atendente agende uma consulta entre um paciente e um psicólogo, respeitando o vínculo existente e a disponibilidade do profissional, e encaminhando o paciente para a lista de espera quando não houver horário livre.
