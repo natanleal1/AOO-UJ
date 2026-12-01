@@ -41,12 +41,13 @@ A plataforma terá como finalidade centralizar o gerenciamento administrativo e 
 | [08-rastreabilidade](08-rastreabilidade/matriz-rastreabilidade.md) | Matriz de rastreabilidade |
 | [scripts](scripts/) | Verificação de consistência entre os artefatos |
 | [midia](midia/) | Vídeo do pitch e ícone da Psicodata |
+| [docs](docs/) | Avaliação de processos (ISO/IEC 15504), qualidade do produto (ISO/IEC 25010), guia de contribuição e relatório da equipe |
 
 Os diagramas estão em Mermaid, dentro dos próprios arquivos `.md`, e são renderizados pelo GitHub e pelo VS Code.
 
 ## Site da Psicodata
 
-O [`index.html`](index.html) (com `style.css` e `script.js`) é um site simples com o **pitch em vídeo** ([`midia/Psicodata-UNIJORGE-pitch.mp4`](midia/Psicodata-UNIJORGE-pitch.mp4)), os 16 diagramas e os documentos de apoio (catálogo, especificações UC-01 a UC-21, modelo relacional, mapeamento classe ↔ tabela, dicionário de dados, DDL e matriz de rastreabilidade). Ele lê os `.md` direto do repositório, então o texto que a equipe escrever nas seções **Objetivo**, **Como ler o diagrama**, **Relação com o sistema** e **Decisões e justificativas** (e em qualquer outra seção `##` a mais) aparece no site automaticamente; enquanto a seção estiver como `A fazer...`, o site mostra "Descrição em elaboração pela equipe".
+O [`index.html`](index.html) (com `style.css` e `script.js`) é um site simples com o **pitch em vídeo** ([`midia/Psicodata-UNIJORGE-pitch.mp4`](midia/Psicodata-UNIJORGE-pitch.mp4)), os 16 diagramas e os documentos de apoio (catálogo, especificações UC-01 a UC-21, modelo relacional, mapeamento classe ↔ tabela, dicionário de dados, DDL, matriz de rastreabilidade, ISO/IEC 15504, ISO/IEC 25010 e guia de contribuição). Ele lê os `.md` direto do repositório, então o texto que a equipe escrever nas seções **Objetivo**, **Como ler o diagrama**, **Relação com o sistema** e **Decisões e justificativas** (e em qualquer outra seção `##` a mais) aparece no site automaticamente; enquanto a seção estiver como `A fazer...`, o site mostra "Descrição em elaboração pela equipe".
 
 O site é estático (só HTML, CSS e JavaScript) e não precisa de instalação. Para publicar, ative o **GitHub Pages** em *Settings → Pages*, com a branch `main` e a pasta `/ (root)`.
 

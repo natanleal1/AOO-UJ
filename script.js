@@ -42,6 +42,9 @@ const DOCUMENTOS = [
   { id: "dicionario", grupo: "Documentos", titulo: "Dicionário de dados", en: "Data dictionary", arquivos: ["06-persistencia/dicionario-de-dados.md"] },
   { id: "schema", grupo: "Documentos", titulo: "DDL MySQL 8 (schema.sql)", en: "MySQL 8 DDL (schema.sql)", arquivos: ["06-persistencia/schema.sql"] },
   { id: "rastreabilidade", grupo: "Documentos", titulo: "Matriz de rastreabilidade", en: "Traceability matrix", arquivos: ["08-rastreabilidade/matriz-rastreabilidade.md"] },
+  { id: "iso-15504", grupo: "Qualidade", titulo: "ISO/IEC 15504 - processos", en: "ISO/IEC 15504 - processes", arquivos: ["docs/ISO-15504.md"] },
+  { id: "iso-25010", grupo: "Qualidade", titulo: "ISO/IEC 25010 - produto", en: "ISO/IEC 25010 - product", arquivos: ["docs/ISO-25010.md"] },
+  { id: "contribuicoes", grupo: "Qualidade", titulo: "Como contribuir", en: "How to contribute", arquivos: ["docs/CONTRIBUICOES.md"] },
 ];
 
 // Cada especificação também tem página própria: #uc-01 ... #uc-21
@@ -57,6 +60,7 @@ const PASTAS = {
   "05-arquitetura": ["Pacotes, componentes e implantação", "Packages, components and deployment"],
   "06-persistencia": ["DER, modelo relacional, mapeamento, dicionário de dados e DDL MySQL 8", "ERD, relational model, mapping, data dictionary and MySQL 8 DDL"],
   "08-rastreabilidade": ["Matriz de rastreabilidade", "Traceability matrix"],
+  "docs": ["Qualidade (ISO/IEC 15504 e 25010) e guia de contribuição", "Quality (ISO/IEC 15504 and 25010) and contribution guide"],
 };
 
 const PAGINAS = [...DIAGRAMAS, ...DOCUMENTOS];
@@ -127,7 +131,7 @@ const TEXTOS = {
 // Títulos fixos que vêm dos .md (seções e campos padrão) traduzidos só na exibição.
 const TERMOS_EN = {
   "Requisitos": "Requirements", "Casos de uso": "Use cases", "Estrutura": "Structure", "Comportamento": "Behavior",
-  "Arquitetura": "Architecture", "Persistência": "Persistence", "Documentos": "Documents",
+  "Arquitetura": "Architecture", "Persistência": "Persistence", "Documentos": "Documents", "Qualidade": "Quality",
   "Diagrama": "Diagram", "Objetivo": "Objective", "Como ler o diagrama": "How to read the diagram",
   "Relação com o sistema": "Relation to the system", "Decisões e justificativas": "Decisions and rationale",
   "Pré-condições": "Preconditions", "Pós-condições": "Postconditions", "Fluxo principal": "Main flow",
@@ -384,7 +388,7 @@ function ajustarLinks(raiz, arquivoBase) {
     if (/^([a-z]+:|#)/i.test(href)) return;
     const alvo = new URL(href, base);
     const caminho = decodeURIComponent(alvo.pathname);
-    const pagina = [...PAGINAS_UC, ...PAGINAS].find((p) => [p.arquivo, ...(p.arquivos || [])].some((f) => f && caminho.endsWith("/" + f)));
+    const pagina = [...PAGINAS_UC, ...PAGINAS, EQUIPE].find((p) => [p.arquivo, ...(p.arquivos || [])].some((f) => f && caminho.endsWith("/" + f)));
     a.setAttribute("href", pagina ? `#${pagina.id}` : alvo.href);
   });
 }
